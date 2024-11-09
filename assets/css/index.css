@@ -1,0 +1,114 @@
+/* Section 1: Construction Estimating Services */
+.py-5.bg-light.position-relative {
+  padding: 3rem 0;
+  background-color: #f8f9fa;
+}
+
+.py-5.bg-light.position-relative .container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.py-5.bg-light.position-relative h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  animation: fadeInLeft 1s;
+}
+
+.py-5.bg-light.position-relative ul {
+  padding-left: 1.5rem;
+}
+
+.py-5.bg-light.position-relative ul li {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.py-5.bg-light.position-relative .btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/* Section 2: Construction Estimating Services for Precise Project Planning */
+.py-5.bg-light {
+  padding: 3rem 0;
+  background-color: #f8f9fa;
+}
+
+.py-5.bg-light .container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.py-5.bg-light h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.py-5.bg-light ul {
+  padding-left: 1.5rem;
+}
+
+.py-5.bg-light ul li {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.py-5.bg-light .btn-dark {
+  background-color: #343a40;
+  border-color: #343a40;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+.py-5.bg-light .d-flex img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Section 3: Our Construction Estimating Services */
+.container.my-5 {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.container.my-5 .text-center {
+  margin-bottom: 2rem;
+}
+
+.container.my-5 h2 {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.container.my-5 p.lead {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.container.my-5 .card {
+  border: none;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.container.my-5 .card-body {
+  padding: 1.5rem;
+}
+
+.container.my-5 .card-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.container.my-5 .card-text {
+  font-size: 1rem;
+  color: #6c757d;
+}
+
+.container.my-5 .text-center a {
+  color: #007bff;
+  text-decoration: underline;
+}

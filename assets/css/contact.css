@@ -1,0 +1,172 @@
+/* general classes start */
+:root {
+  --bg-color: #0163be;
+  --bg-color2: #004382;
+  --p-color1: #737373;
+  --black-color1: #252525;
+  --p-fs1: 16px;
+  --p-fs2: 14px;
+  --font-family1: "Inter", sans-serif;
+  --font-family2: "Century Old Style Std", sans-serif;
+}
+
+/* general classes end */
+
+/* main start */
+
+/* CONTACT SECTION */
+a {
+  color: #fff;
+}
+
+.secondary-heading {
+  font-size: 13px;
+  color: #fff;
+}
+
+.accurate {
+  width: 80%;
+  margin: auto;
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.accurate-para {
+  font-size: 16px;
+  color: var(--p-color1);
+  line-height: 21.92px;
+  padding: 1rem 5rem 2rem 2rem;
+}
+.color-text {
+  color: #0163be;
+}
+
+/* FORM SECTION */
+.grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* padding: 1rem 0rem; */
+}
+
+.left-grid {
+  background-color: #0163be;
+  width: 100%;
+  height: auto;
+  padding: 2.5rem 2.5rem;
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.right-grid {
+  width: 100%;
+  height: auto;
+  padding: 2.5rem 2.5rem;
+  background-color: #fff;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.container-form {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 900px;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.get {
+  color: #fff;
+}
+
+.form-para {
+  width: 70%;
+  font-size: 16px;
+  color: #fff;
+  text-align: left;
+  line-height: 21.92px;
+}
+
+.icon {
+  font-size: 1rem;
+  color: #fff;
+  background-color: #3482cb;
+  padding: 0.7rem 0.9rem;
+  border-radius: 50%;
+}
+
+.info-item {
+  line-height: 1.5;
+}
+
+/* Right form */
+.get-2 {
+  color: var(--black-color1);
+}
+
+.form-para-2 {
+  color: var(--black-color1);
+  padding: 1.5rem 0;
+  width: 100%;
+}
+
+.form-group {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-left {
+  width: 100%;
+}
+
+.form-right {
+  width: 100%;
+}
+
+textarea {
+  width: 100%;
+  padding: 1rem 1rem;
+  border-radius: 7px;
+  margin-top: 0.5rem;
+}
+
+.subject {
+  padding: 1rem 0;
+}
+
+label {
+  margin-bottom: 1rem;
+}
+
+input {
+  margin-top: 0.5rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 1rem 1rem;
+  border: 1px solid var(--p-color1);
+}
+
+/* UPLOAD PLANE */
+.uplaod-plane {
+  width: 100%;
+}
+
+.grid-plane {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  height: auto;
+}
+
+.plane-heading {
+  width: 100%;
+}
+
+::placeholder {
+  font-style: italic;
+}
+/* main ends */
