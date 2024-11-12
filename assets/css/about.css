@@ -1,0 +1,77 @@
+/* general classes start */
+:root {
+  --color1: #293246;
+  --color2: #363e51;
+  --colorr3: #f7f7f7;
+  --orange1: #eaa490;
+  --orange2: #eb8366;
+  --gray-color1: #737373;
+  --black-color1: #252525;
+  --p-fs1: 16px;
+  --p-fs2: 14px;
+  --font-family1: "Inter", sans-serif;
+  --font-family2: "Century Old Style Std", sans-serif;
+}
+/* general classes end */
+/* about main start */
+/* image-layout starts */
+/* commitment-section start */
+.commitment-section {
+  background-color: var(--white-bg-color);
+  padding: 3rem 0;
+}
+
+.commitment-cards {
+  width: 100%;
+  display: flex;
+}
+.commitment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 32%;
+  border: 1px solid var(--color1);
+  border-radius: 1rem;
+  padding: 2.5rem 2rem;
+}
+.commitment-card:hover {
+  background-color: var(--color2);
+  border: 1px solid transparent;
+}
+.commitment-card:hover h3,
+.commitment-card:hover p {
+  color: white;
+}
+
+.number-heading {
+  position: relative;
+  top: 0;
+  left: 0;
+}
+.numbering {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  z-index: 2;
+}
+.number-heading .circle {
+  display: inline-block;
+  z-index: -1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--orange1);
+}
+@media (max-width: 800px) {
+  .commitment-cards {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .commitment-card {
+    width: 100%;
+  }
+  .commitment-section {
+    padding: 1.5rem 0;
+  }
+}
+/* about main ends */

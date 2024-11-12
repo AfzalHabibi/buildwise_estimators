@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NavBar</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      a {
+        text-decoration: none;
+      }
+      li {
+        list-style: none;
+      }
+      .navbar {
+        background-color: aliceblue;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem 1rem;
+      }
+      .logo img {
+        width: 100px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+      .nav-links li a {
+        padding: 1rem;
+      }
+      .nav-links li a.active,
+      .nav-links li a:hover {
+        background: #1b9bff;
+        transition: 0.5s;
+      }
+
+      .checkbtn {
+        font-size: 22px;
+        color: white;
+        float: right;
+        line-height: 80px;
+        cursor: pointer;
+        display: none;
+      }
+
+      #check {
+        display: none;
+      }
+      .checkbtn i {
+        color: black;
+      }
+
+      @media (max-width: 890px) {
+        .checkbtn {
+          display: block;
+        }
+        .nav-links {
+          position: fixed;
+          width: 20%;
+          height: 100vh;
+          background: #2c3e50;
+          top: 100px;
+          right: -100%;
+          text-align: center;
+          transition: all 0.5s;
+          display: flex;
+          flex-direction: column;
+          gap: 3rem;
+        }
+
+        .nav-links li {
+          display: block;
+          line-height: 30px;
+        }
+
+        .nav-links li a {
+          font-size: 20px;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+          background: none;
+          color: #0082e6;
+        }
+
+        #check:checked ~ .nav-links {
+          right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <img src="./assets/images/company-logo.jpg" alt="" />
+        </div>
+        <div class="links">
+          <!-- Checkbox for toggling menu -->
+          <input type="checkbox" id="check" />
+          <!-- Menu icon -->
+          <label for="check" class="checkbtn">
+            <i class="fas fa-bars"></i>
+          </label>
+          <!-- Navigation links -->
+          <ul class="nav-links">
+            <li><a class="active" href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Feedback</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  </body>
+</html>
