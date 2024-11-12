@@ -11,7 +11,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="assets/css/general.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
@@ -21,73 +21,75 @@
     <!-- header starts-->
     <header>
       <nav class="navbar">
-        <div class="logo">
-          <a href="/index.html"
-            ><img src="./assets/images/company-logo.png" alt=""
-          /></a>
-        </div>
-        <div class="links">
-          <input type="checkbox" id="check" />
-          <label for="check" class="checkbtn">
-            <i class="fas fa-bars"></i>
-          </label>
-          <!-- Navigation links -->
-          <ul class="nav-links j-between">
-            <div class="pages-links d-flex gap1">
-              <li>
-                <a class="active" href="./index.html">
-                  <span class="page-icon"
-                    ><i class="fa-solid fa-house"></i
-                  ></span>
-                  Home</a
-                >
-              </li>
-              <li>
-                <a href="./about.html">
-                  <span class="page-icon">
-                    <i class="fa-regular fa-address-card"></i>
-                  </span>
-                  About</a
-                >
-              </li>
-              <li>
-                <a href="#">
-                  <span class="page-icon">
-                    <i class="fa-solid fa-hands-holding"></i>
-                  </span>
-                  Services</a
-                >
-              </li>
-              <li>
-                <a href="./project.html">
-                  <span class="page-icon">
-                    <i class="fa-solid fa-hands-holding"></i>
-                  </span>
-                  Projects</a
-                >
-              </li>
-              <li>
-                <a href="./contact.html">
-                  <span class="page-icon">
-                    <i class="fa-solid fa-phone"></i>
-                  </span>
-                  Contact</a
-                >
-              </li>
-            </div>
-            <div class="social-links d-flex gap1">
-              <li>
-                <a href="#" class="social-btn">
-                  <i class="fa-brands fa-linkedin-in in-block"></i>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="social-btn">
-                  <i class="fa-brands fa-facebook in-block"></i>
-                </a>
-              </li>
-            </div>
-          </ul>
+        <div class="container nav-container">
+          <div class="logo">
+            <a href="/index.html"
+              ><img src="./assets/images/company-logo.png" alt=""
+            /></a>
+          </div>
+          <div class="links">
+            <input type="checkbox" id="check" />
+            <label for="check" class="checkbtn">
+              <i class="fas fa-bars"></i>
+            </label>
+            <!-- Navigation links -->
+            <ul class="nav-links j-between">
+              <div class="pages-links d-flex gap1">
+                <li>
+                  <a class="active" href="./index.html">
+                    <span class="page-icon"
+                      ><i class="fa-solid fa-house"></i
+                    ></span>
+                    Home</a
+                  >
+                </li>
+                <li>
+                  <a href="./about.html">
+                    <span class="page-icon">
+                      <i class="fa-regular fa-address-card"></i>
+                    </span>
+                    About</a
+                  >
+                </li>
+                <li>
+                  <a href="./services.html">
+                    <span class="page-icon">
+                      <i class="fa-solid fa-hands-holding"></i>
+                    </span>
+                    Services</a
+                  >
+                </li>
+                <li>
+                  <a href="./project.html">
+                    <span class="page-icon">
+                      <i class="fa-solid fa-hands-holding"></i>
+                    </span>
+                    Projects</a
+                  >
+                </li>
+                <li>
+                  <a href="./contact.html">
+                    <span class="page-icon">
+                      <i class="fa-solid fa-phone"></i>
+                    </span>
+                    Contact</a
+                  >
+                </li>
+              </div>
+              <div class="social-links d-flex gap1">
+                <li>
+                  <a href="#" class="social-btn">
+                    <i class="fa-brands fa-linkedin-in in-block"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn">
+                    <i class="fa-brands fa-facebook in-block"></i>
+                  </a>
+                </li>
+              </div>
+            </ul>
+          </div>
         </div>
       </nav>
     </header>
@@ -167,7 +169,7 @@
       <div class="container footer-container">
         <div class="footer-logo">
           <a href="#">
-            <img src="assets/images/company-logo.jpg" alt="" />
+            <img src="assets/images/company-logo.png" alt="" />
           </a>
         </div>
         <div class="footer-content gap3 py-3">
@@ -232,10 +234,14 @@
           <hr />
         </div>
         <div class="copy-right">
-          <p>Copyright 2024. All right reserved - Buildwise Estimators</p>
+          <p>
+            Copyright &copy; 2024. All right reserved -
+            <span class="fcolor-lorange">Buildwise Estimators</span>
+          </p>
         </div>
       </div>
     </footer>
     <!-- footer ends -->
+    <script src="./assets/js/script.js"></script>
   </body>
 </html>

@@ -1,12 +1,12 @@
-var swiper = new Swiper(".mySwiper", {
-  slidesPerView: 1,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
+const currentUrl = window.location.pathname;
+console.log("." + currentUrl.trim());
+const links = document.querySelectorAll(".pages-links li a");
+
+links.forEach((link) => {
+  if (link.getAttribute("href") === "." + currentUrl.trim()) {
+    link.style.borderBottom = "1px solid var(--orange2)";
+    link.style.borderLeft = "2px solid var(--orange2)";
+    link.style.boxShadow = "-5px 5px 5px -5px var(--orange2)";
+    link.style.color = "#fff";
+  }
 });
