@@ -385,6 +385,7 @@ h5 {
 
 /* service section start*/
 .service-section {
+  background-color: var(--colorr3);
   padding: 3rem 0;
 }
 .ser-card-img img {
