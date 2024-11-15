@@ -1,11 +1,7 @@
 const currentUrl = window.location.pathname;
-// console.log("." + currentUrl.trim());
 const links = document.querySelectorAll(".pages-links li a");
 
 links.forEach((link) => {
-  console.log(link.getAttribute("href"));
-  console.log("currnentUrl   " + currentUrl);
-
   if (
     link.getAttribute("href") === currentUrl.trim() ||
     link.getAttribute("href") === currentUrl.trim() + ".html"
