@@ -10,7 +10,7 @@ links.forEach((link) => {
     link.getAttribute("href") === currentUrl.trim() ||
     link.getAttribute("href") === currentUrl.trim() + ".html"
   ) {
-    if (link.getAttribute("href") == "/index.html") {
+    if (currentUrl.trim() == "/") {
       link.style.borderBottom = "1px solid var(--orange2)";
       link.style.borderLeft = "2px solid var(--orange2)";
       link.style.boxShadow = "-5px 5px 5px -5px var(--orange2)";
