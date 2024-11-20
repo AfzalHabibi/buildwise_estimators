@@ -14,7 +14,7 @@ body {
   --color2: #363e51;
   --colorr3: #f7f7f7;
   --orange1: #eaa490;
-  --orange2: #eb8366;
+  --orange2: rgb(235, 131, 102);
   --gray-color1: #737373;
   --black-color1: #252525;
   --p-fs1: 16px;
@@ -577,7 +577,7 @@ footer {
   width: 450px;
 }
 .elemnator-img img {
-  width: 100%;
+  width: 90%;
 }
 
 /*  elemnator-banner ends*/
@@ -698,6 +698,9 @@ footer {
 }
 .estimating-bottom-img img {
   width: 120px;
+}
+.construction-section {
+  padding-top: 1.5rem;
 }
 .construction-section-para {
   text-align: center;

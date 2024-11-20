@@ -264,34 +264,27 @@
             </div>
             <div class="commitment-card">
               <h3 class="number-heading">
-                <span class="circle"></span><span class="numbering">01</span>
+                <span class="circle"></span><span class="numbering">02</span>
               </h3>
-              <h3>Delivering Accurate Estimates for Competitive Bids</h3>
+              <h3>Prompt-in-Delivery</h3>
               <p class="fs-2 fcolor-g">
-                With Buildwise Estimators, you can confidently bid, knowing that
-                your estimates are precise and competitively priced. Our team of
-                25 experienced estimators combines industry knowledge with the
-                latest tools and estimating software to provide you with
-                accurate cost estimations and material takeoffs. We understand
-                the importance of meeting deadlines without compromising on
-                quality or timelines, and our services empower you to deliver
-                projects that exceed client expectations.
+                Timely completion is a key component of quality assurance. We
+                take pride in delivering our services on schedule, without
+                compromising quality. Our efficient workflows and dedicated team
+                ensure that your deadlines are consistently met.
               </p>
             </div>
             <div class="commitment-card">
               <h3 class="number-heading">
-                <span class="circle"></span><span class="numbering">01</span>
+                <span class="circle"></span><span class="numbering">03</span>
               </h3>
-              <h3>Delivering Accurate Estimates for Competitive Bids</h3>
+              <h3>Quality Assurance</h3>
               <p class="fs-2 fcolor-g">
-                With Buildwise Estimators, you can confidently bid, knowing that
-                your estimates are precise and competitively priced. Our team of
-                25 experienced estimators combines industry knowledge with the
-                latest tools and estimating software to provide you with
-                accurate cost estimations and material takeoffs. We understand
-                the importance of meeting deadlines without compromising on
-                quality or timelines, and our services empower you to deliver
-                projects that exceed client expectations.
+                By combining skilled professionals, rigorous quality control
+                system, and continuous coordination with clients, we ensure that
+                our clients receive the highest standard of steel detailing and
+                estimation services. At Ridge Steel Works, quality assurance
+                isn’t just a practice, it’s our guarantee to you.
               </p>
             </div>
           </div>
@@ -363,7 +356,7 @@
             </div>
           </div>
           <div class="elemnator-img">
-            <img src="assets/images/about-imgs/image57.png" alt="" />
+            <img src="assets/images/banner-img2.png" alt="" />
             <div class="line-img"></div>
           </div>
         </div>
@@ -561,6 +554,48 @@
           delay: 0.01, // Adjust delay to synchronize
           stagger: 0.2,
         });
+      gsap.registerPlugin();
+
+      document.querySelectorAll(".service-section-card").forEach((card) => {
+        // On hover
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            scale: 1.1, // Slightly scale up
+            y: -10, // Move up
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+
+        // On hover out
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            scale: 1, // Reset scale
+            y: 0, // Reset position
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+      });
+      document.querySelectorAll(".commitment-card").forEach((card) => {
+        // On hover
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            scale: 1.1, // Slightly scale up
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+
+        // On hover out
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            scale: 1, // Reset scale
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+      });
     </script>
   </body>
 </html>

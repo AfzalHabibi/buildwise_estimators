@@ -158,7 +158,7 @@
           <li></li>
         </ul>
       </section>
-      <section class="about-project-section">
+      <section class="about-project-section" id="about-pro-1">
         <div
           class="container about-project-container d-flex j-between flex-rowr"
         >
@@ -283,7 +283,7 @@
         </div>
       </section>
 
-      <section class="about-project-section">
+      <section class="about-project-section" id="about-pro-2">
         <div class="container about-project-container d-flex j-between">
           <div class="image-layout-container">
             <div class="image-stack" id="image-stack2">
@@ -436,7 +436,7 @@
             </div>
           </div>
           <div class="elemnator-img">
-            <img src="assets/images/about-imgs/image57.png" alt="" />
+            <img src="assets/images/banner-img2.png" alt="" />
             <div class="line-img"></div>
           </div>
         </div>
@@ -560,7 +560,7 @@
       // Timeline for .about-project-content
       let timeline1 = gsap.timeline({
         scrollTrigger: {
-          trigger: "#a-p01",
+          trigger: "#about-pro-1",
           start: "top 80%",
           end: "top 30%",
           once: true, // Run animations only once
@@ -579,7 +579,7 @@
 
       let timeline2 = gsap.timeline({
         scrollTrigger: {
-          trigger: "#a-p02",
+          trigger: "#about-pro-2",
           start: "top 80%",
           end: "top 30%",
           once: true, // Run animations only once
@@ -673,6 +673,48 @@
           delay: 0.01, // Adjust delay to synchronize
           stagger: 0.2,
         });
+      gsap.registerPlugin();
+
+      document.querySelectorAll(".service-section-card").forEach((card) => {
+        // On hover
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            scale: 1.1, // Slightly scale up
+            y: -10, // Move up
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+
+        // On hover out
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            scale: 1, // Reset scale
+            y: 0, // Reset position
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+      });
+      document.querySelectorAll(".about-card").forEach((card) => {
+        // On hover
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            scale: 1.05, // Slightly scale up
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+
+        // On hover out
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            scale: 1, // Reset scale
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+      });
     </script>
   </body>
 </html>

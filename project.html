@@ -329,6 +329,27 @@
         duration: 1.2,
         stagger: 0.2,
       });
+      gsap.registerPlugin();
+
+      document.querySelectorAll(".project-card").forEach((card) => {
+        // On hover
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            scale: 1.05, // Slightly scale up
+            duration: 0.1, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+
+        // On hover out
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            scale: 1, // Reset scale
+            duration: 0.2, // Duration of animation
+            ease: "power3.out", // Smooth easing
+          });
+        });
+      });
     </script>
   </body>
 </html>
