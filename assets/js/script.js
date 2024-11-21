@@ -13,3 +13,297 @@ links.forEach((link) => {
     link.style.color = "#fff";
   }
 });
+// Register the GSAP ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin();
+// Register the ScrollTrigger plugin
+gsap.from(".pages-links li", 0.3, {
+  y: -100,
+  opacity: 1,
+  stagger: 0.2,
+});
+gsap.from(".estimating-homesection-content h1", 1.3, {
+  delay: 0.2,
+  x: -400,
+  opacity: 0,
+  stagger: 0.2,
+  onComplete: () =>
+    gsap.set(".estimating-homesection-content h1", { clearProps: "all" }), // Clear styles
+});
+
+gsap.from(".icons-items", 1.3, {
+  delay: 0.7,
+  x: -400,
+  opacity: 0,
+  stagger: 0.2,
+  onComplete: () => gsap.set(".icons-items", { clearProps: "all" }), // Clear styles
+});
+
+gsap.from(".estimate-vedio", 1.3, {
+  delay: 0.2,
+  x: 500,
+  opacity: 0,
+  stagger: 0.2,
+  onComplete: () => gsap.set(".estimate-vedio", { clearProps: "all" }), // Clear styles
+});
+
+let timeline1 = gsap.timeline({
+  scrollTrigger: {
+    trigger: "#about-pro-1",
+    start: "top 90%", // Trigger when the container is near the viewport
+    end: "top 30%", // End at 30%
+    once: true, // Run the animation only once
+    toggleActions: "play none none reset", // Play animation and keep its state
+  },
+});
+
+// Animations for child elements
+timeline1
+  .from("#image-stack1", {
+    x: 400,
+    opacity: 0,
+    duration: 0.8, // Adjust duration for smoothness
+    onComplete: () => gsap.set("#image-stack1", { clearProps: "all" }),
+  })
+  .from(
+    "#about-pro-1 .about-project-content h1",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-1 .about-project-content h1", {
+          clearProps: "all",
+        }),
+    },
+    "<" // Start animation at the same time as the previous one
+  )
+  .from(
+    "#about-pro-1 .about-project-content p",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-1 .about-project-content p", {
+          clearProps: "all",
+        }),
+    },
+    "<" // Start with a 0.1-second delay
+  )
+  .from(
+    "#about-pro-1 .about-project-content h4",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-1 .about-project-content h4", {
+          clearProps: "all",
+        }),
+    },
+    "<" // Start with a 0.1-second delay
+  )
+  .from(
+    "#about-pro-1 .about-project-content ul",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-1 .about-project-content ul", {
+          clearProps: "all",
+        }),
+    },
+    "+=0.01" // Start with a 0.1-second delay
+  )
+  .from(
+    ".estimat-btn-con",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () => gsap.set(".estimat-btn-con", { clearProps: "all" }),
+    },
+    "<" // Start with a 0.1-second delay
+  );
+
+let timeline2 = gsap.timeline({
+  scrollTrigger: {
+    trigger: "#about-pro-2",
+    start: "top 90%", // Trigger when the container is near the viewport
+    end: "top 30%", // End at 30%
+    once: true, // Run the animation only once
+    toggleActions: "play none none reset", // Play animation and keep its state
+  },
+});
+timeline2
+  .from("#image-stack2", {
+    x: 400,
+    opacity: 0,
+    duration: 0.8, // Adjust duration for smoothness
+    onComplete: () => gsap.set("#image-stack2", { clearProps: "all" }),
+  })
+  .from(
+    "#about-pro-2 .about-project-content",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set(".about-project-content h2", { clearProps: "all" }),
+    },
+    "<" // Start animation at the same time as the previous one
+  );
+let timeline3 = gsap.timeline({
+  scrollTrigger: {
+    trigger: "#about-pro-3",
+    start: "top 90%", // Trigger when the container is near the viewport
+    end: "top 30%", // End at 30%
+    once: true, // Run the animation only once
+    toggleActions: "play none none reset", // Play animation and keep its state
+  },
+});
+timeline3
+  .from("#image-stack3", {
+    x: -400,
+    opacity: 0,
+    duration: 0.8, // Adjust duration for smoothness
+    onComplete: () => gsap.set("#image-stack3", { clearProps: "all" }),
+  })
+  .from(
+    "#about-pro-3 .about-project-content h2",
+    {
+      x: 300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-3 .about-project-content", { clearProps: "all" }),
+    },
+    "<" // Start animation at the same time as the previous one
+  )
+  .from(
+    "#about-pro-3 .about-project-content p",
+    {
+      x: 300,
+      opacity: 0,
+      duration: 0.8, // Same duration as the image
+      onComplete: () =>
+        gsap.set("#about-pro-3 .about-project-content p", {
+          clearProps: "all",
+        }),
+    },
+    "+=0.1" // Start animation at the same time as the previous one
+  );
+
+let timeline4 = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".elemnator-banner",
+    start: "top 90%", // Trigger when the container is near the viewport
+    end: "top 30%", // End at 30%
+    once: true, // Run the animation only once
+    toggleActions: "play none none reset", // Play animation and keep its state
+  },
+});
+
+// Animations for child elements
+timeline4
+  .from(".elemnator-img", {
+    x: 400,
+    opacity: 0,
+    duration: 0.8, // Adjust duration for smoothness
+    onComplete: () => gsap.set(".elemnator-img", { clearProps: "all" }), // Clear styles after animation
+  })
+  .from(
+    ".elemnator-banner-content h1",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8,
+      onComplete: () =>
+        gsap.set(".elemnator-banner-content h1", { clearProps: "all" }),
+    },
+    "<" // Start animation at the same time as the previous one
+  )
+  .from(
+    ".elemnator-banner-content p",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8,
+      onComplete: () =>
+        gsap.set(".elemnator-banner-content p", { clearProps: "all" }),
+    },
+    "+=0.1" // Start with a 0.1-second delay
+  )
+  .from(
+    ".elemnator-banner-content div",
+    {
+      x: -300,
+      opacity: 0,
+      duration: 0.8,
+      onComplete: () =>
+        gsap.set(".elemnator-banner-content div", { clearProps: "all" }),
+    },
+    "<" // Synchronize with previous animation
+  );
+
+document.querySelectorAll(".service-section-card").forEach((card) => {
+  // On hover
+  card.addEventListener("mouseenter", () => {
+    gsap.to(card, {
+      scale: 1.1, // Slightly scale up
+      y: -10, // Move up
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+
+  // On hover out
+  card.addEventListener("mouseleave", () => {
+    gsap.to(card, {
+      scale: 1, // Reset scale
+      y: 0, // Reset position
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+});
+document.querySelectorAll(".about-card").forEach((card) => {
+  // On hover
+  card.addEventListener("mouseenter", () => {
+    gsap.to(card, {
+      scale: 1.05, // Slightly scale up
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+
+  // On hover out
+  card.addEventListener("mouseleave", () => {
+    gsap.to(card, {
+      scale: 1, // Reset scale
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+});
+document.querySelectorAll(".commitment-card").forEach((card) => {
+  // On hover
+  card.addEventListener("mouseenter", () => {
+    gsap.to(card, {
+      scale: 1.05, // Slightly scale up
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+
+  // On hover out
+  card.addEventListener("mouseleave", () => {
+    gsap.to(card, {
+      scale: 1, // Reset scale
+      duration: 0.1, // Duration of animation
+      ease: "power3.out", // Smooth easing
+    });
+  });
+});

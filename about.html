@@ -142,10 +142,10 @@
           </div>
         </div>
       </div>
-      <section class="about-project-section" id="about-pro-1">
+      <section class="about-project-section" id="about-pro-3">
         <div class="container about-project-container d-flex j-between">
           <div class="image-layout-container">
-            <div class="image-stack" id="image-stack1">
+            <div class="image-stack" id="image-stack3">
               <div class="image-bottom">
                 <img src="assets/images/layoutimage1.png" alt="" />
               </div>
@@ -154,7 +154,7 @@
               </div>
             </div>
           </div>
-          <div class="about-project-content" id="a-p01">
+          <div class="about-project-content" id="a-p03">
             <h2>
               Empowering <span class="fcolor-lorange">Contractors</span> to Win
               Projects with <span class="fcolor-lorange">Confidence</span>
@@ -474,160 +474,9 @@
       ><i class="fa-brands fa-whatsapp"></i
     ></a>
     <!-- footer ends -->
-    <script src="./assets/js/script.js"></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-      integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script>
-      // Register the ScrollTrigger plugin
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.from(".pages-links li", 0.3, {
-        // delay: 0.5,
-        y: -100,
-        opacity: 1,
-        stagger: 0.2,
-      });
-      gsap.registerPlugin(ScrollTrigger);
-      // Timeline for .about-project-content
-      let timeline1 = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#about-pro-1",
-          start: "top 80%",
-          end: "top 30%",
-          once: true, // Run animations only once
-          toggleActions: "play none none reset",
-        },
-      });
-      let timeline2 = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#about-pro-2",
-          start: "top 80%",
-          end: "top 30%",
-          once: true, // Run animations only once
-          toggleActions: "play none none reset",
-        },
-      });
-
-      // Animations for .about-project-content
-      timeline1
-        .from("#a-p01", { x: -300, opacity: 0, duration: 0.1 })
-        .to("#a-p01", {
-          rotation: 360,
-          scale: 1.2,
-          duration: 0.5,
-          onComplete: () => {
-            // Restore original styles after the animation
-            gsap.set("#a-p01", { clearProps: "all" });
-          },
-        });
-      // Separate animation for .image-stack triggered simultaneously
-      timeline1.from("#image-stack1", {
-        y: -400,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-      });
-      timeline2
-        .from("#a-p02", { x: -300, opacity: 0, duration: 0.1 })
-        .to("#a-p02", {
-          rotation: 360,
-          scale: 1.2,
-          duration: 0.5,
-          onComplete: () => {
-            // Restore original styles after the animation
-            gsap.set("#a-p02", { clearProps: "all" });
-          },
-        });
-      timeline2.from("#image-stack2", {
-        y: -400,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.2,
-      });
-      let timeline4 = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".elemnator-banner-conatiner",
-          start: "top 80%", // Start animation when the container enters 80% of the viewport
-          end: "top 30%", // End animation when the container reaches 30% of the viewport
-          once: true, // Run the animation only once
-          toggleActions: "play none none reset", // Play animation and keep its state
-        },
-      });
-
-      // Animations for child elements
-      timeline4
-        .from(".elemnator-img", {
-          y: -400,
-          opacity: 0, // Changed to 0 for smooth fade-in
-          duration: 0.3,
-          stagger: 0.2,
-        })
-        .from(".elemnator-banner-content h1", {
-          x: -300,
-          opacity: 0, // Changed to 0 for smooth fade-in
-          duration: 0.3,
-          stagger: 0.2,
-        })
-        .from(".elemnator-banner-content p", {
-          x: -300,
-          opacity: 0, // Changed to 0 for smooth fade-in
-          duration: 0.3,
-          delay: 0.2, // Adjust delay to synchronize
-          stagger: 0.2,
-        })
-        .from(".elemnator-banner-content div", {
-          x: -300,
-          opacity: 0, // Changed to 0 for smooth fade-in
-          duration: 0.3,
-          delay: 0.01, // Adjust delay to synchronize
-          stagger: 0.2,
-        });
-      gsap.registerPlugin();
-
-      document.querySelectorAll(".service-section-card").forEach((card) => {
-        // On hover
-        card.addEventListener("mouseenter", () => {
-          gsap.to(card, {
-            scale: 1.1, // Slightly scale up
-            y: -10, // Move up
-            duration: 0.1, // Duration of animation
-            ease: "power3.out", // Smooth easing
-          });
-        });
-
-        // On hover out
-        card.addEventListener("mouseleave", () => {
-          gsap.to(card, {
-            scale: 1, // Reset scale
-            y: 0, // Reset position
-            duration: 0.1, // Duration of animation
-            ease: "power3.out", // Smooth easing
-          });
-        });
-      });
-      document.querySelectorAll(".commitment-card").forEach((card) => {
-        // On hover
-        card.addEventListener("mouseenter", () => {
-          gsap.to(card, {
-            scale: 1.1, // Slightly scale up
-            duration: 0.1, // Duration of animation
-            ease: "power3.out", // Smooth easing
-          });
-        });
-
-        // On hover out
-        card.addEventListener("mouseleave", () => {
-          gsap.to(card, {
-            scale: 1, // Reset scale
-            duration: 0.1, // Duration of animation
-            ease: "power3.out", // Smooth easing
-          });
-        });
-      });
-    </script>
+    <script src="./assets/js/script.js"></script>
   </body>
 </html>

@@ -8,6 +8,10 @@ body {
   font-family: var(--font-family1);
   background-color: #fff;
 }
+body,
+html {
+  overflow-x: hidden;
+}
 /* general classes start */
 :root {
   --color1: #293246;
@@ -588,17 +592,9 @@ footer {
   max-width: 800px;
   transition: all 0.5s ease-in;
 }
-.image-layout-container:hover {
-  padding: 0;
-  transition: all 0.5s ease-out;
-}
 .image-stack {
   position: relative;
   width: 100%;
-}
-.image-stack:hover .image-bottom,
-.image-stack:hover .image-top {
-  transition: all 0.5s linear;
 }
 .image-bottom {
   position: absolute;
