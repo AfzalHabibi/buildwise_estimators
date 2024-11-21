@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estimate About</title>
+    <title>Buildwise Estimators</title>
+    <meta
+      name="description"
+      content="Essential for precise budgeting and efficient resource allocation in construction projects."
+    />
+    <meta
+      name="keywords"
+      content="construction, estimating, services, budgeting, resource allocation, project planning"
+    />
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
@@ -32,13 +41,6 @@
         s0.parentNode.insertBefore(s1, s0);
       })();
     </script>
-    <a
-      href="https://wa.me/+61486015572
-   "
-      class="whats-app-link"
-      target="_blank"
-      ><i class="fa-brands fa-whatsapp"></i
-    ></a>
     <!--End of Tawk.to Script-->
     <!-- header starts-->
     <header>
@@ -282,6 +284,13 @@
         </div>
       </div>
     </footer>
+    <a
+      href="https://wa.me/+61486015572
+   "
+      class="whats-app-link"
+      target="_blank"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
     <!-- footer ends -->
     <script src="./assets/js/script.js"></script>
     <script
@@ -298,57 +307,6 @@
         // delay: 0.5,
         y: -100,
         opacity: 1,
-        stagger: 0.2,
-      });
-      gsap.from(".estimating-homesection-content h1", 1.3, {
-        delay: 0.2,
-        x: -400,
-        opacity: 0,
-        stagger: 0.2,
-      });
-      gsap.from(".icons-items", 1.3, {
-        delay: 0.7,
-        x: -400,
-        opacity: 0,
-        stagger: 0.2,
-      });
-      gsap.from(".estimate-vedio", 1.3, {
-        delay: 0.2,
-        y: -500,
-        opacity: 0,
-        stagger: 0.2,
-      });
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Timeline for .about-project-content
-      let timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".about-project-content",
-          start: "top 80%",
-          end: "top 30%",
-          once: true, // Run animations only once
-          toggleActions: "play none none reset",
-        },
-      });
-
-      // Animations for .about-project-content
-      timeline
-        .from(".about-project-content", { x: -300, opacity: 0, duration: 0.1 })
-        .to(".about-project-content", {
-          rotation: 360,
-          scale: 1.2,
-          duration: 0.5,
-          onComplete: () => {
-            // Restore original styles after the animation
-            gsap.set(".about-project-content", { clearProps: "all" });
-          },
-        });
-
-      // Separate animation for .image-stack triggered simultaneously
-      timeline.from(".image-stack", {
-        y: -400,
-        opacity: 0,
-        duration: 1.2,
         stagger: 0.2,
       });
       gsap.registerPlugin();
