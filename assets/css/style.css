@@ -14,7 +14,7 @@ body {
   --color2: #363e51;
   --colorr3: #f7f7f7;
   --orange1: #eaa490;
-  --orange2: rgb(235, 131, 102);
+  --orange2: #eb8366;
   --gray-color1: #737373;
   --black-color1: #252525;
   --p-fs1: 16px;
@@ -779,7 +779,20 @@ h5,
 
 /* project-section start */
 .project-section {
+  background-image: url("https://cdn.pixabay.com/photo/2020/01/20/20/58/building-4781384_1280.jpg");
+  background-color: var(--color1);
+
+  background-blend-mode: multiply;
+  min-height: 80vh;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   padding: 2rem 0;
+  z-index: 1;
+}
+.project-content h4 {
+  color: var(--colorr3);
 }
 .project-cards {
   display: flex;
@@ -1007,11 +1020,39 @@ input {
   font-style: italic;
 }
 /* main ends */
+/* whats-app-link start */
+.whats-app-link {
+  position: fixed;
+  width: 55px;
+  height: 55px;
+  bottom: 90px;
+  right: 28px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 3px #999;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.whats-app-link i {
+  display: inline-block;
+}
+
+.whats-app-link:hover {
+  background-color: #fff;
+  color: #25d366;
+  transition: all linear 0.5s;
+}
+/* whats-app-link end */
 
 /* mediaquery start */
-@media (min-width: 1400px) {
+@media (min-width: 1500px) {
   .elemnator-img {
-    right: calc((100vw - 1300px) / 2);
+    right: calc((100vw - 1400px) / 2);
   }
 }
 @media (max-width: 1100px) {
