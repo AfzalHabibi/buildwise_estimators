@@ -1223,6 +1223,9 @@ input {
   }
 }
 @media (max-width: 800px) {
+  .container {
+    padding: 0 12px;
+  }
   /* contact section start */
   .accurate {
     width: 100%;
@@ -1270,6 +1273,7 @@ input {
   }
   .project-card {
     width: 100%;
+    padding: 0;
   }
   .elemnator-banner-content {
     width: 100%;
@@ -1342,7 +1346,8 @@ input {
     flex-direction: column;
   }
   .image-layout-container {
-    width: 90%;
+    width: 100%;
+    padding: 0.5rem 0;
   }
   .about-project-content {
     width: 100%;
