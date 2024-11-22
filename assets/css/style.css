@@ -406,6 +406,7 @@ h5 {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  z-index: -1;
 }
 
 .circles li {
@@ -599,6 +600,7 @@ main {
   background-blend-mode: multiply;
   background-size: cover;
   background-position: center;
+  z-index: 1;
 }
 .top-banner .container {
   padding: 3rem 0;
@@ -818,6 +820,7 @@ footer {
   background-blend-mode: multiply;
   background-size: cover;
   background-position: center;
+  z-index: 1;
 }
 .estimating-homesection-container {
   display: flex;
