@@ -17,36 +17,6 @@ links.forEach((link) => {
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin();
 // Register the ScrollTrigger plugin
-gsap.from(".pages-links li", 0.3, {
-  y: -100,
-  opacity: 1,
-  stagger: 0.2,
-});
-gsap.from(".estimating-homesection-content h1", 1.3, {
-  delay: 0.2,
-  x: -400,
-  opacity: 0,
-  stagger: 0.2,
-  onComplete: () =>
-    gsap.set(".estimating-homesection-content h1", { clearProps: "all" }), // Clear styles
-});
-
-gsap.from(".icons-items", 1.3, {
-  delay: 0.7,
-  x: -400,
-  opacity: 0,
-  stagger: 0.2,
-  onComplete: () => gsap.set(".icons-items", { clearProps: "all" }), // Clear styles
-});
-
-gsap.from(".estimate-vedio", 1.3, {
-  delay: 0.2,
-  x: 500,
-  opacity: 0,
-  stagger: 0.2,
-  onComplete: () => gsap.set(".estimate-vedio", { clearProps: "all" }), // Clear styles
-});
-
 let timeline1 = gsap.timeline({
   scrollTrigger: {
     trigger: "#about-pro-1",
@@ -154,46 +124,6 @@ timeline2
         gsap.set(".about-project-content h2", { clearProps: "all" }),
     },
     "<" // Start animation at the same time as the previous one
-  );
-let timeline3 = gsap.timeline({
-  scrollTrigger: {
-    trigger: "#about-pro-3",
-    start: "top 90%", // Trigger when the container is near the viewport
-    end: "top 30%", // End at 30%
-    once: true, // Run the animation only once
-    toggleActions: "play none none reset", // Play animation and keep its state
-  },
-});
-timeline3
-  .from("#image-stack3", {
-    x: -400,
-    opacity: 0,
-    duration: 0.8, // Adjust duration for smoothness
-    onComplete: () => gsap.set("#image-stack3", { clearProps: "all" }),
-  })
-  .from(
-    "#about-pro-3 .about-project-content h2",
-    {
-      x: 300,
-      opacity: 0,
-      duration: 0.8, // Same duration as the image
-      onComplete: () =>
-        gsap.set("#about-pro-3 .about-project-content", { clearProps: "all" }),
-    },
-    "<" // Start animation at the same time as the previous one
-  )
-  .from(
-    "#about-pro-3 .about-project-content p",
-    {
-      x: 300,
-      opacity: 0,
-      duration: 0.8, // Same duration as the image
-      onComplete: () =>
-        gsap.set("#about-pro-3 .about-project-content p", {
-          clearProps: "all",
-        }),
-    },
-    "+=0.1" // Start animation at the same time as the previous one
   );
 
 let timeline4 = gsap.timeline({
@@ -306,4 +236,104 @@ document.querySelectorAll(".commitment-card").forEach((card) => {
       ease: "power3.out", // Smooth easing
     });
   });
+});
+
+// Function to handle showing and hiding the loader
+function showLoader() {
+  document.getElementById("loader").classList.remove("hidden");
+}
+
+function hideLoader() {
+  return new Promise((resolve) => {
+    document.getElementById("loader").classList.add("hidden");
+    setTimeout(resolve, 200); // Add a small delay to ensure smooth transition
+  });
+}
+
+// Function to start animations
+function startAnimations() {
+  gsap.from(".pages-links li", 0.3, {
+    y: -100,
+    opacity: 1,
+    stagger: 0.2,
+  });
+  gsap.from(".estimating-homesection-content h1", 1.3, {
+    delay: 0.2,
+    x: -400,
+    opacity: 0,
+    stagger: 0.2,
+    onComplete: () =>
+      gsap.set(".estimating-homesection-content h1", { clearProps: "all" }), // Clear styles
+  });
+
+  gsap.from(".icons-items", 1.3, {
+    delay: 0.7,
+    x: -400,
+    opacity: 0,
+    stagger: 0.2,
+    onComplete: () => gsap.set(".icons-items", { clearProps: "all" }), // Clear styles
+  });
+
+  gsap.from(".estimate-vedio", 1.3, {
+    delay: 0.2,
+    x: 500,
+    opacity: 0,
+    stagger: 0.2,
+    onComplete: () => gsap.set(".estimate-vedio", { clearProps: "all" }), // Clear styles
+  });
+  let timeline3 = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#about-pro-3",
+      start: "top 90%", // Trigger when the container is near the viewport
+      end: "top 30%", // End at 30%
+      once: true, // Run the animation only once
+      toggleActions: "play none none reset", // Play animation and keep its state
+    },
+  });
+  timeline3
+    .from("#image-stack3", {
+      x: -400,
+      opacity: 0,
+      duration: 0.8, // Adjust duration for smoothness
+      onComplete: () => gsap.set("#image-stack3", { clearProps: "all" }),
+    })
+    .from(
+      "#about-pro-3 .about-project-content h2",
+      {
+        x: 300,
+        opacity: 0,
+        duration: 0.8, // Same duration as the image
+        onComplete: () =>
+          gsap.set("#about-pro-3 .about-project-content", {
+            clearProps: "all",
+          }),
+      },
+      "<" // Start animation at the same time as the previous one
+    )
+    .from(
+      "#about-pro-3 .about-project-content p",
+      {
+        x: 300,
+        opacity: 0,
+        duration: 0.8, // Same duration as the image
+        onComplete: () =>
+          gsap.set("#about-pro-3 .about-project-content p", {
+            clearProps: "all",
+          }),
+      },
+      "+=0.1" // Start animation at the same time as the previous one
+    );
+}
+
+// Main flow
+document.addEventListener("DOMContentLoaded", async () => {
+  // Show loader
+  showLoader();
+
+  // Wait for loader to hide
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  await hideLoader();
+
+  // Start animations
+  startAnimations();
 });
