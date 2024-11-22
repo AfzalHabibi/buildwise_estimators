@@ -41,13 +41,12 @@ html {
 .loader-container {
   display: grid;
   place-items: center;
+  background: var(--color1)
+    url(https://images.unsplash.com/photo-1481026469463-66327c86e544?q=80&w=1816&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+  background-blend-mode: multiply;
+  background-size: cover;
+  background-position: center;
   transition: background-color var(--trans-dur), color var(--trans-dur);
-  background-color: var(--color2);
-  background-image: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0),
-    rgba(0, 0, 0, 0.2)
-  );
   color: var(--fg);
   font: 1em/1.5 "Varela Round", Helvetica, sans-serif;
   width: 100%;
@@ -58,102 +57,66 @@ html {
   z-index: 10000;
 }
 .pl {
-  background: linear-gradient(
-    #041749 calc(50% + 1.5em),
-    #062779 calc(50% + 2.5em) calc(50% + 10.5em),
-    #041749
-  );
-  position: relative;
-  overflow: hidden;
-  perspective: 800px;
-  transform-style: preserve-3d;
-}
-.pl,
-.pl:before {
-  width: 100%;
-  height: 100%;
-}
-.pl:before,
-.pl__sphere,
-.pl__sphere-shadow {
-  position: absolute;
-}
-.pl:before,
-.pl__sphere-shadow {
   display: block;
+  width: 6.25em;
+  height: 6.25em;
 }
-.pl:before {
-  background: linear-gradient(#062779, rgba(6, 39, 121, 0)),
-    radial-gradient(
-      100% 100% at 50% 50%,
-      rgba(6, 39, 121, 0) 37.5%,
-      #062779 50%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(8, 55, 170, 0) 0 0.95em,
-      #0837aa 0.95em 1em
-    ),
-    repeating-linear-gradient(
-        90deg,
-        rgba(8, 55, 170, 0) 0 0.9em,
-        #0837aa 0.9em 1em
-      )
-      0.5em 0;
-  content: "";
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotateX(90deg) translateZ(-4em);
-  width: 34em;
-  height: 34em;
+.pl__ring,
+.pl__ball {
+  animation: ring 2s ease-out infinite;
 }
-.pl__sphere {
-  animation-name: moveSphere;
-  background: #6e95f7;
-  box-shadow: 0 -0.75em 0.5em #255ff4 inset, 0 0 0.5em rgba(85, 131, 246, 0.7);
-  transform: translateZ(10em);
-}
-.pl__sphere,
-.pl__sphere-shadow {
-  animation-duration: 2s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  border-radius: 50%;
-  top: calc(50% - 1em);
-  left: calc(50% - 1em);
-  width: 1.5em;
-  height: 1.5em;
-  z-index: 1;
-}
-.pl__sphere-shadow {
-  animation-name: moveSphereShadow;
-  background-image: radial-gradient(
-    100% 100% at center,
-    rgba(0, 0, 0, 0.2) 45%,
-    rgba(0, 0, 0, 0) 50%
-  );
-  transform: translateY(4em) translateZ(10em) rotateX(90deg);
-}
-.pl__sphere:nth-of-type(1),
-.pl__sphere-shadow:nth-of-type(1) {
-  left: calc(50% - 5.5em);
-}
-.pl__sphere:nth-of-type(2),
-.pl__sphere-shadow:nth-of-type(2) {
-  left: calc(50% - 2.5em);
-  animation-delay: 0.1s;
-}
-.pl__sphere:nth-of-type(3),
-.pl__sphere-shadow:nth-of-type(3) {
-  left: calc(50% - -0.5em);
-  animation-delay: 0.2s;
-}
-.pl__sphere:nth-of-type(4),
-.pl__sphere-shadow:nth-of-type(4) {
-  left: calc(50% - -3.5em);
-  animation-delay: 0.3s;
+.pl__ball {
+  animation-name: ball;
 }
 
+/* Dark theme  */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: hsl(var(--hue), 10%, 10%);
+    --fg: hsl(var(--hue), 10%, 90%);
+  }
+}
+
+/* Animation */
+@keyframes ring {
+  from {
+    stroke-dasharray: 0 257 0 0 1 0 0 258;
+  }
+  25% {
+    stroke-dasharray: 0 0 0 0 257 0 258 0;
+  }
+  50%,
+  to {
+    stroke-dasharray: 0 0 0 0 0 515 0 0;
+  }
+}
+@keyframes ball {
+  from,
+  50% {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: 1;
+  }
+  64% {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -109;
+  }
+  78% {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -145;
+  }
+  92% {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -157;
+  }
+  57%,
+  71%,
+  85%,
+  99%,
+  to {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: -163;
+  }
+}
 @keyframes moveSphere {
   from,
   to {

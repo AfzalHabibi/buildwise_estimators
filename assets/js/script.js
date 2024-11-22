@@ -331,7 +331,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   showLoader();
 
   // Wait for loader to hide
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  await new Promise((resolve) => setTimeout(resolve, 2500));
   await hideLoader();
 
   // Start animations
