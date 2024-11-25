@@ -1187,6 +1187,9 @@ input {
   }
 }
 @media (max-width: 800px) {
+  .elemnator-banner-content p {
+    width: 90%;
+  }
   .elemnator-banner-conatiner {
     flex-direction: column;
   }
