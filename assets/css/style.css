@@ -1287,10 +1287,10 @@ input {
   }
   .nav-links {
     justify-content: space-between;
-    padding: 2rem 0.5rem 5rem;
+    padding: 2rem 0.5rem 2rem;
     position: fixed;
     width: 200px;
-    height: 100vh;
+    height: calc(100vh - 80px);
     background: var(--color1);
     top: 80px;
     left: -100%;
