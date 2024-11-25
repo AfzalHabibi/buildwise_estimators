@@ -1354,6 +1354,9 @@ input {
   .footer-container {
     padding: 1.5rem 12px;
   }
+  .form-group {
+    grid-template-columns: 1fr;
+  }
   h1 {
     font-size: 30px;
     line-height: 40px;
