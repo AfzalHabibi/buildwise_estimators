@@ -1360,6 +1360,9 @@ input {
   .form-group {
     grid-template-columns: 1fr;
   }
+  .elemnator-banner {
+    margin: 0;
+  }
   h1 {
     font-size: 30px;
     line-height: 40px;
