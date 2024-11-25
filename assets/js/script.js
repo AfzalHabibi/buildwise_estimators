@@ -370,3 +370,12 @@ gsap.utils
       }
     );
   });
+document.getElementById("check").addEventListener("change", function () {
+  if (this.checked) {
+    document.querySelector(".hamb").style.display = "none"; // Hide the checkbox when checked
+    document.querySelector(".xmark").style.display = "inline-block"; // Hide the checkbox when checked
+  } else if (!this.checked) {
+    document.querySelector(".hamb").style.display = "inline-block"; // Hide the checkbox when checked
+    document.querySelector(".xmark").style.display = "none"; // Hide the checkbox when checked
+  }
+});
