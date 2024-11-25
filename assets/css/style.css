@@ -323,6 +323,7 @@ h5 {
   float: right;
   cursor: pointer;
   display: none;
+  margin-bottom: 0;
 }
 .checkbtn:hover {
   background-color: var(--orange2);
