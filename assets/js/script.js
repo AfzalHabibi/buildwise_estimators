@@ -354,7 +354,7 @@ gsap.utils
   .forEach((card) => {
     gsap.fromTo(
       card,
-      { opacity: 0, scale: 0.9 }, // Initial state (hidden and slightly moved down)
+      { opacity: 0, scale: 0.8 }, // Initial state (hidden and slightly moved down)
       {
         opacity: 1,
         y: 0,
