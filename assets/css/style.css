@@ -38,6 +38,11 @@ html {
 .hidden {
   display: none !important;
 }
+.hidden2 {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .loader-container {
   display: grid;
   place-items: center;

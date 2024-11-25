@@ -337,3 +337,36 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Start animations
   startAnimations();
 });
+// Ensure cards are hidden initially with the 'hidden' class
+document
+  .querySelectorAll(
+    ".service-section-card, .about-card, .commitment-card , .project-card"
+  )
+  .forEach((card) => {
+    card.classList.add("hidden2");
+  });
+
+// Fade-in effect for all cards using ScrollTrigger
+gsap.utils
+  .toArray(
+    ".service-section-card, .about-card, .commitment-card, .project-card"
+  )
+  .forEach((card) => {
+    gsap.fromTo(
+      card,
+      { opacity: 0, scale: 0.9 }, // Initial state (hidden and slightly moved down)
+      {
+        opacity: 1,
+        y: 0,
+        visibility: "visible",
+        duration: 0.9,
+        scale: 1,
+        scrollTrigger: {
+          trigger: card, // Trigger when the card enters the viewport
+          start: "top 90%", // Animation starts when 90% of the card is in view
+          end: "top 30%", // Animation ends when the card reaches 30% of the viewport height
+          toggleActions: "play none none reset", // Play on scroll in, reset on scroll out
+        },
+      }
+    );
+  });
