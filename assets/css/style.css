@@ -196,7 +196,7 @@ a {
   margin: 1rem 0;
 }
 .my-3 {
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 !important;
 }
 .py-1 {
   padding: 0.5rem 0;
@@ -775,11 +775,19 @@ footer {
 
 /* homepage start*/
 .estimating-icon {
-  width: 18px;
-  height: 18px;
+  width: 18px !important;
+  height: 18px !important;
   border-radius: 50%;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background-color: var(--orange2);
+}
+.estimating-icon i {
+  display: inline-block;
+}
+.estimating-icon + p {
+  width: 90%;
 }
 .estimating-homesection {
   position: relative;
@@ -1180,6 +1188,33 @@ input {
 }
 /* whats-app-link end */
 
+/* terms-section stats */
+.terms-section {
+  padding: 2rem 0;
+}
+.terms-section p,
+.terms-section ul li,
+.terms-section ol li {
+  color: var(--gray-color1);
+  letter-spacing: 0.8px;
+  line-height: 22px;
+  margin: 0.5rem 0;
+}
+.terms-section p {
+  margin: 1rem 0;
+}
+.terms-section ol li {
+  list-style: auto;
+  list-style-position: inside;
+}
+.terms-section-container {
+  width: 90%;
+  margin: auto;
+}
+.privacy-lists li p {
+  margin: 5px 0 !important;
+}
+/* terms-section ends */
 /* mediaquery start */
 @media (min-width: 1500px) {
   .elemnator-img {
