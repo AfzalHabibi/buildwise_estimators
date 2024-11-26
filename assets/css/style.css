@@ -24,16 +24,19 @@ html {
   --black-color1: #252525;
   --p-fs1: 16px;
   --p-fs2: 14px;
-  /* --font-family1: "Inter", sans-serif; */
-  /* --font-family1: "Exo", sans-serif; */
   --font-family1: Helvetica, sans-serif;
   --font-family2: "Century Old Style Std", sans-serif;
-  /* --bg: #454954;
-  --fg: #e3e4e8;
-  --fg-t: rgba(227, 228, 232, 0.5); */
   --primary1: #255ff4;
   --primary2: #5583f6;
   --trans-dur: 0.3s;
+
+  --space-cadet: #293246;
+  --sunglow: #eb8366;
+  --dark-cyan: #363e51;
+  --paynes-gray: #363e51;
+  --light-color: #fff;
+  --muted-color: #363e51;
+  --dot-color: #ccc;
 }
 .hidden {
   display: none !important;
@@ -585,6 +588,141 @@ main {
   color: #fff;
 }
 /* main ends */
+/* testimonial-section starts */
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.testimonial-slider {
+  /* padding: 2rem 10rem; */
+  background-color: var(--light-color);
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.testimonial-container {
+  padding: 2rem 2rem;
+  width: 80%;
+  margin: auto;
+}
+
+.testimonial-list {
+  display: flex;
+  overflow: hidden;
+}
+
+.testimonial {
+  flex: 1 0 100%;
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonial .bi-quote {
+  font-size: 4rem;
+  color: var(--sunglow);
+  opacity: 0.75;
+}
+
+.testimonial blockquote {
+  font-size: 1.25rem;
+  margin-inline: 20px;
+}
+
+.user-info {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.user-info img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.user-details .name {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--dark-cyan);
+}
+
+.user-details .company {
+  color: var(--muted-color);
+}
+
+/* button navigation */
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--light-color);
+  color: var(--orange2);
+  transition: 0.3s;
+  opacity: 0;
+}
+
+.testimonial-slider:hover .nav {
+  opacity: 1;
+}
+
+.nav:hover {
+  background-color: var(--orange2);
+  color: var(--light-color);
+}
+
+.nav.prev {
+  left: 10%;
+}
+
+.nav.next {
+  right: 10%;
+}
+.testimonial-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 1rem 0;
+}
+
+/* dot navigation */
+
+.dots-container {
+  text-align: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 5px;
+  margin-inline: 5px;
+  background-color: var(--dot-color);
+  transition: width 0.5s;
+}
+
+.dot.active {
+  width: 30px;
+  background-color: var(--orange2);
+}
+
+/* testimonial-section ends */
 /* footer start */
 footer {
   width: 100%;
@@ -684,7 +822,6 @@ footer {
   position: relative;
   top: 0;
   left: 0;
-  margin-top: 2.5rem;
   background: linear-gradient(20deg, var(--color1) 50%, var(--color2) 50%)
     url(/assets/images/about-imgs/image56.jpg) no-repeat center;
 
@@ -693,7 +830,7 @@ footer {
   color: #fff;
 }
 .elemnator-banner-content {
-  padding: 2rem 0;
+  padding: 2.5rem 0;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -714,7 +851,7 @@ footer {
   width: 450px;
 }
 .elemnator-img img {
-  width: 90%;
+  width: 80%;
 }
 
 /*  elemnator-banner ends*/
@@ -1214,11 +1351,28 @@ input {
 .privacy-lists li p {
   margin: 5px 0 !important;
 }
+.experience-container ul {
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.experience-container ul li {
+  margin: 10px 0;
+  text-align: center;
+  border-left: 1px solid var(--color1);
+  border-right: 1px solid var(--color1);
+}
 /* terms-section ends */
 /* mediaquery start */
 @media (min-width: 1500px) {
   .elemnator-img {
     right: calc((100vw - 1400px) / 2);
+  }
+  .nav.prev {
+    left: calc(((100vw - 1500px) / 2) + 20px);
+  }
+  .nav.next {
+    right: calc(((100vw - 1500px) / 2) + 20px);
   }
 }
 @media (max-width: 1100px) {
@@ -1232,6 +1386,12 @@ input {
   }
 }
 @media (max-width: 800px) {
+  .testimonial-container {
+    padding: 1.5rem 10px !important;
+  }
+  .experience-container ul {
+    grid-template-columns: 1fr 1fr;
+  }
   .elemnator-banner-content p {
     width: 90%;
   }
@@ -1428,6 +1588,13 @@ input {
   }
 }
 @media (max-width: 500px) {
+  /* .experience-container ul {
+    grid-template-columns: 1fr;
+  } */
+  .testimonial blockquote {
+    font-size: 1rem;
+    margin-inline: 0;
+  }
   .about-card {
     width: 100%;
   }
