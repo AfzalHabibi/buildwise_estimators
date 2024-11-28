@@ -385,6 +385,36 @@ document.addEventListener("pointerdown", (e) => {
   CHECKED = !CHECKED;
   document.documentElement.style.setProperty("--light", CHECKED ? 1 : 0);
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  // pdf dowload
+  const buttons = document.querySelectorAll(".project-btn");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      const fileName = e.target.getAttribute("data-file");
+      const filePath = `../assets/all_projects_pdf/${fileName}`;
+      console.log(filePath);
+
+      // Create a temporary anchor element
+      const a = document.createElement("a");
+      a.href = filePath;
+      a.download = fileName;
+      document.body.appendChild(a);
+
+      // Trigger the download
+      a.click();
+
+      // Remove the anchor element after download
+      document.body.removeChild(a);
+    });
+  });
+
+  renderDotButtons();
+  startAutoSlide();
+  initApp();
+});
+
 // testimonial starts
 const slider = document.querySelector(".testimonial-slider");
 const testimonials = document.querySelectorAll(".testimonial");
@@ -482,11 +512,5 @@ function prevTestimonial() {
 }
 
 //* initialize
-
-document.addEventListener("DOMContentLoaded", function () {
-  renderDotButtons();
-  startAutoSlide();
-  initApp();
-});
 
 // testimonial ends
