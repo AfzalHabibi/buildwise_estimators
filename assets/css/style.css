@@ -166,7 +166,7 @@ a {
 }
 .d-flex {
   display: flex;
-  align-items: center;
+  /* align-items: center; */
 }
 .j-center {
   justify-content: center;
@@ -271,6 +271,28 @@ h5 {
   margin: auto;
 }
 /* general classes end */
+/* sroll up  */
+.scrollbutton {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  background-color: var(--orange2);
+  color: #fff;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 22px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.scrollbutton:hover {
+  background-color: var(--black-color1);
+  transition: all ease-in-out 0.5ms;
+}
+/* sroll up  */
 
 /* header starts */
 .navbar {
@@ -628,8 +650,9 @@ button {
 }
 
 .testimonial blockquote {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-inline: 20px;
+  color: var(--gray-color1);
 }
 
 .user-info {
@@ -1362,6 +1385,7 @@ input {
   border-left: 1px solid var(--color1);
   border-right: 1px solid var(--color1);
 }
+
 /* terms-section ends */
 /* mediaquery start */
 @media (min-width: 1500px) {
@@ -1585,6 +1609,15 @@ input {
   }
   h5 {
     font-size: 14px;
+  }
+  .experience-container ul li {
+    border: none;
+  }
+  .experience-container ul li:nth-child(even) {
+    border-left: 1px solid var(--color1);
+  }
+  .experience-container ul li:nth-child(odd) {
+    border-right: 1px solid var(--color1);
   }
 }
 @media (max-width: 500px) {
