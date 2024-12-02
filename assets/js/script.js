@@ -38,62 +38,68 @@ gsap.registerPlugin();
 
 document.querySelectorAll(".service-section-card").forEach((card) => {
   // On hover
-  card.addEventListener("mouseenter", () => {
-    gsap.to(card, {
-      scale: 1.1, // Slightly scale up
-      y: -10, // Move up
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+  if (card) {
+    card.addEventListener("mouseenter", () => {
+      gsap.to(card, {
+        scale: 1.1, // Slightly scale up
+        y: -10, // Move up
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
 
-  // On hover out
-  card.addEventListener("mouseleave", () => {
-    gsap.to(card, {
-      scale: 1, // Reset scale
-      y: 0, // Reset position
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+    // On hover out
+    card.addEventListener("mouseleave", () => {
+      gsap.to(card, {
+        scale: 1, // Reset scale
+        y: 0, // Reset position
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
+  }
 });
 document.querySelectorAll(".about-card").forEach((card) => {
   // On hover
-  card.addEventListener("mouseenter", () => {
-    gsap.to(card, {
-      scale: 1.05, // Slightly scale up
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+  if (card) {
+    card.addEventListener("mouseenter", () => {
+      gsap.to(card, {
+        scale: 1.05, // Slightly scale up
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
 
-  // On hover out
-  card.addEventListener("mouseleave", () => {
-    gsap.to(card, {
-      scale: 1, // Reset scale
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+    // On hover out
+    card.addEventListener("mouseleave", () => {
+      gsap.to(card, {
+        scale: 1, // Reset scale
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
+  }
 });
 document.querySelectorAll(".commitment-card").forEach((card) => {
   // On hover
-  card.addEventListener("mouseenter", () => {
-    gsap.to(card, {
-      scale: 1.05, // Slightly scale up
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+  if (card) {
+    card.addEventListener("mouseenter", () => {
+      gsap.to(card, {
+        scale: 1.05, // Slightly scale up
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
 
-  // On hover out
-  card.addEventListener("mouseleave", () => {
-    gsap.to(card, {
-      scale: 1, // Reset scale
-      duration: 0.1, // Duration of animation
-      ease: "power3.out", // Smooth easing
+    // On hover out
+    card.addEventListener("mouseleave", () => {
+      gsap.to(card, {
+        scale: 1, // Reset scale
+        duration: 0.1, // Duration of animation
+        ease: "power3.out", // Smooth easing
+      });
     });
-  });
+  }
 });
 
 // Function to handle showing and hiding the loader
@@ -467,17 +473,7 @@ function initApp() {
   }
 }
 
-// function initApp() {
-//   slider.addEventListener("touchstart", handleTouchStart);
-//   slider.addEventListener("touchend", handleTouchEnd);
-//   slider.addEventListener("mouseover", stopAutoSlide);
-//   slider.addEventListener("mouseleave", startAutoSlide);
-//   nextBtn.addEventListener("click", nextTestimonial);
-//   prevBtn.addEventListener("click", prevTestimonial);
-// }
-
 //* auto slide
-
 function startAutoSlide() {
   autoSlideInterval = setInterval(nextTestimonial, 2500); // 5s
 }
