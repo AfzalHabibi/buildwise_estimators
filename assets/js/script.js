@@ -428,9 +428,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  renderDotButtons();
-  startAutoSlide();
-  initApp();
+  if (slider) {
+    renderDotButtons();
+    startAutoSlide();
+    initApp();
+  }
 });
 
 // testimonial starts
@@ -446,15 +448,33 @@ let touchEndX = 0;
 let autoSlideInterval;
 
 //* event listeners
-
 function initApp() {
-  slider.addEventListener("touchstart", handleTouchStart);
-  slider.addEventListener("touchend", handleTouchEnd);
-  slider.addEventListener("mouseover", stopAutoSlide);
-  slider.addEventListener("mouseleave", startAutoSlide);
-  nextBtn.addEventListener("click", nextTestimonial);
-  prevBtn.addEventListener("click", prevTestimonial);
+  // Check if the slider exists before adding event listeners
+  if (slider) {
+    slider.addEventListener("touchstart", handleTouchStart);
+    slider.addEventListener("touchend", handleTouchEnd);
+    slider.addEventListener("mouseover", stopAutoSlide);
+    slider.addEventListener("mouseleave", startAutoSlide);
+  }
+
+  // Check if next and previous buttons exist
+  if (nextBtn) {
+    nextBtn.addEventListener("click", nextTestimonial);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", prevTestimonial);
+  }
 }
+
+// function initApp() {
+//   slider.addEventListener("touchstart", handleTouchStart);
+//   slider.addEventListener("touchend", handleTouchEnd);
+//   slider.addEventListener("mouseover", stopAutoSlide);
+//   slider.addEventListener("mouseleave", startAutoSlide);
+//   nextBtn.addEventListener("click", nextTestimonial);
+//   prevBtn.addEventListener("click", prevTestimonial);
+// }
 
 //* auto slide
 
