@@ -394,7 +394,6 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", (e) => {
       const fileName = e.target.getAttribute("data-file");
       const filePath = `../assets/all_projects_pdf/${fileName}`;
-      console.log(filePath);
 
       // Create a temporary anchor element
       const a = document.createElement("a");
@@ -407,6 +406,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Remove the anchor element after download
       document.body.removeChild(a);
+      alert("Project Downloaded!");
     });
   });
 
