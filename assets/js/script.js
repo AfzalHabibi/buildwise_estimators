@@ -13,6 +13,24 @@ links.forEach((link) => {
     link.style.color = "#fff";
   }
 });
+// scroll up
+let scrollBtn = document.getElementById("scrollbuttonid");
+
+window.addEventListener("scroll", function () {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    scrollBtn.style.display = "flex";
+  } else {
+    scrollBtn.style.display = "none";
+  }
+});
+
+// Smooth scroll to top when button is clicked
+scrollBtn.addEventListener("click", function () {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+});
 // Register the GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin();
@@ -514,22 +532,3 @@ function prevTestimonial() {
 //* initialize
 
 // testimonial ends
-
-// scroll up
-let scrollBtn = document.getElementById("scrollbuttonid");
-
-window.addEventListener("scroll", function () {
-  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-    scrollBtn.style.display = "flex";
-  } else {
-    scrollBtn.style.display = "none";
-  }
-});
-
-// Smooth scroll to top when button is clicked
-scrollBtn.addEventListener("click", function () {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-});

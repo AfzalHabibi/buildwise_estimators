@@ -272,7 +272,7 @@ h5 {
 }
 /* general classes end */
 /* sroll up  */
-.scrollbutton {
+#scrollbuttonid {
   display: none;
   position: fixed;
   bottom: 10px;
@@ -288,7 +288,7 @@ h5 {
   justify-content: center;
   align-items: center;
 }
-.scrollbutton:hover {
+#scrollbuttonid:hover {
   background-color: var(--black-color1);
   transition: all ease-in-out 0.5ms;
 }
