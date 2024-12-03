@@ -117,11 +117,11 @@ function hideLoader() {
 
 // Function to start animations
 function startAnimations() {
-  gsap.from(".pages-links li", 0.3, {
-    y: -100,
-    opacity: 1,
-    stagger: 0.2,
-  });
+  // gsap.from(".pages-links li", 0.3, {
+  //   y: -100,
+  //   opacity: 1,
+  //   stagger: 0.2,
+  // });
   gsap.from(".estimating-homesection-content h1", 1.3, {
     delay: 0.2,
     x: -400,
