@@ -92,6 +92,7 @@ document.querySelectorAll(".commitment-card").forEach((card) => {
     });
 
     // On hover out
+
     card.addEventListener("mouseleave", () => {
       gsap.to(card, {
         scale: 1, // Reset scale
