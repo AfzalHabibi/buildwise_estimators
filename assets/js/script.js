@@ -31,6 +31,7 @@ scrollBtn.addEventListener("click", function () {
     behavior: "smooth",
   });
 });
+
 // Register the GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin();
@@ -158,11 +159,11 @@ function startAnimations() {
 
   // Animations for child elements
   timeline1
-    .from("#image-stack1", {
+    .from("#image-stack1 img", {
       x: 400,
       opacity: 0,
       duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack1", { clearProps: "all" }),
+      onComplete: () => gsap.set("#image-stack1 img", { clearProps: "all" }),
     })
     .from(
       "#about-pro-1 .about-project-content h1",
@@ -237,11 +238,11 @@ function startAnimations() {
     },
   });
   timeline2
-    .from("#image-stack2", {
+    .from("#image-stack2 img", {
       x: 400,
       opacity: 0,
       duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack2", { clearProps: "all" }),
+      onComplete: () => gsap.set("#image-stack2 img", { clearProps: "all" }),
     })
     .from(
       "#about-pro-2 .about-project-content",
@@ -316,11 +317,11 @@ function startAnimations() {
     },
   });
   timeline3
-    .from("#image-stack3", {
+    .from("#image-stack3 img", {
       x: -400,
       opacity: 0,
       duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack3", { clearProps: "all" }),
+      onComplete: () => gsap.set("#image-stack3 img", { clearProps: "all" }),
     })
     .from(
       "#about-pro-3 .about-project-content h2",
@@ -362,20 +363,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Start animations
   startAnimations();
 });
-// Ensure cards are hidden initially with the 'hidden' class
-document
-  .querySelectorAll(
-    ".service-section-card, .about-card, .commitment-card , .project-card"
-  )
-  .forEach((card) => {
-    card.classList.add("hidden2");
-  });
 
 // Fade-in effect for all cards using ScrollTrigger
 gsap.utils
-  .toArray(
-    ".service-section-card, .about-card, .commitment-card, .project-card"
-  )
+  .toArray(".service-section-card, .about-card, .commitment-card")
   .forEach((card) => {
     gsap.fromTo(
       card,
@@ -412,6 +403,42 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Function to animate numbers
+  function animateCounter(element, start, end, duration) {
+    let current = start;
+    const increment = Math.ceil(end / (duration / 10)); // Calculate increment value
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= end) {
+        current = end; // Ensure the counter stops at the end value
+        clearInterval(timer); // Stop the interval
+      }
+      element.textContent = `${current} +`; // Update the number in the element
+    }, 50); // Update every 10ms for smooth animation
+  }
+
+  // Observe when the container is in view
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Select all the <h1> elements to animate
+          const counters = entry.target.querySelectorAll("h1.fcolor-lorange");
+          counters.forEach((counter) => {
+            const endValue = parseInt(counter.textContent.trim().split(" ")[0]); // Extract the number
+            animateCounter(counter, 0, endValue, 2000); // Start animation
+          });
+          observer.unobserve(entry.target); // Stop observing after animation is triggered
+        }
+      });
+    },
+    { threshold: 0.5 }
+  ); // Trigger when 50% of the element is visible
+
+  // Start observing the experience container
+  const experienceContainer = document.querySelector(".experience-container");
+  observer.observe(experienceContainer);
+
   // pdf dowload
   const buttons = document.querySelectorAll(".project-btn");
 
@@ -428,10 +455,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Trigger the download
       a.click();
-
       // Remove the anchor element after download
       document.body.removeChild(a);
-      alert("Project Downloaded!");
+      // Show the alert
+      const alertBox = document.createElement("div");
+      alertBox.classList.add("alert");
+      alertBox.innerHTML = `<span
+          class="closebtn"
+          onclick="this.parentElement.style.display='none';"
+        >
+          &times;
+        </span>
+        <strong>Success!</strong> Sample Downloded Successfully.`;
+      alertBox.style.display = "block";
+      document.querySelector(".alert-box").appendChild(alertBox);
+      // Hide the alert after 3 seconds
+      setTimeout(() => {
+        alertBox.style.display = "none";
+      }, 5000);
     });
   });
 
@@ -549,3 +590,49 @@ function prevTestimonial() {
 //* initialize
 
 // testimonial ends
+
+// projets
+filterSelection("all");
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filterDiv");
+  if (c == "all") c = "";
+  for (i = 0; i < x.length; i++) {
+    w3RemoveClass(x[i], "show");
+    if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+  }
+}
+
+function w3AddClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    if (arr1.indexOf(arr2[i]) == -1) {
+      element.className += " " + arr2[i];
+    }
+  }
+}
+
+function w3RemoveClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    while (arr1.indexOf(arr2[i]) > -1) {
+      arr1.splice(arr1.indexOf(arr2[i]), 1);
+    }
+  }
+  element.className = arr1.join(" ");
+}
+
+// Add active class to the current button (highlight it)
+var btnContainer = document.getElementById("myBtnContainer");
+var btns = btnContainer.getElementsByClassName("btn");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener("click", function () {
+    var current = document.getElementsByClassName("active");
+    current[0].className = current[0].className.replace(" active", "");
+    this.className += " active";
+  });
+}

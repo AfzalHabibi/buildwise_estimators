@@ -166,8 +166,10 @@
     </header>
     <!-- header ends -->
     <main>
-      <div class="top-banner">
+      <div class="top-banner project-banner">
         <div class="container">
+          <!-- projects alert box -->
+          <div class="alert-box"></div>
           <h1>Our Projects</h1>
           <p class="secondary-heading py-2">
             <a href="index.html">Home</a><span> >> Our Projects</span>
@@ -193,83 +195,171 @@
           <h1 class="text-center my-2 fcolor-w">
             Our Recent <span class="fcolor-lorange">Projects</span>
           </h1>
+          <div id="myBtnContainer">
+            <button class="btn active" onclick="filterSelection('all')">
+              Show all
+            </button>
+            <button class="btn" onclick="filterSelection('general')">
+              General
+            </button>
+            <button class="btn" onclick="filterSelection('kitchen')">
+              Kitchen construction
+            </button>
+            <button class="btn" onclick="filterSelection('residential')">
+              Residential Buildings
+            </button>
+            <button class="btn" onclick="filterSelection('commercial')">
+              Commercial Buildings
+            </button>
+            <button class="btn" onclick="filterSelection('civil')">
+              Civil Construction
+            </button>
+          </div>
           <div class="project-cards">
-            <div class="project-card">
+            <div class="project-card residential filterDiv">
               <div class="project-img">
-                <img src="./assets/images/projects/project1.jpg" alt="" />
+                <img src="./assets/images/projects-images/home-1.jpg" alt="" />
               </div>
               <div class="project-content my-1 px-1">
-                <h4 class="my-2">Residential Buildings</h4>
+                <h4 class="my-2">Bermuda Key Home (Carpenter)</h4>
                 <button
                   class="estimat-btn project-btn"
-                  data-file="12 Almira Avenue GC.pdf"
+                  data-file="Bermuda Key Home (Carpenter).zip"
                 >
                   Download Sample
                 </button>
               </div>
             </div>
-            <div class="project-card">
+            <div class="project-card general filterDiv">
               <div class="project-img">
-                <img src="./assets/images/projects/project2.jpg" alt="" />
+                <img
+                  src="./assets/images/projects-images/kitchen-1.jpg"
+                  alt=""
+                />
               </div>
               <div class="project-content my-1 px-1">
-                <h4 class="my-2">Commercial Buildings</h4>
+                <h4 class="my-2">7416 Alverstone Ave (Baths-Kitchen)</h4>
                 <button
                   class="estimat-btn project-btn"
-                  data-file="Comfort Inn & Suites (HVAC).pdf"
+                  data-file="7416 Alverstone Ave (Baths-Kitchen).zip"
                 >
                   Download Sample
                 </button>
               </div>
             </div>
-            <div class="project-card">
+            <div class="project-card filterDiv commercial">
               <div class="project-img">
-                <img src="./assets/images/projects/project3.jpg" alt="" />
+                <img
+                  src="./assets/images/projects-images/commertial-1.jpg"
+                  alt=""
+                />
               </div>
               <div class="project-content my-1 px-1">
-                <h4 class="my-2">Residential Buildings</h4>
-                <button class="estimat-btn project-btn" data-file="Div 07.pdf">
-                  Download Sample
-                </button>
-              </div>
-            </div>
-            <div class="project-card">
-              <div class="project-img">
-                <img src="./assets/images/projects/project3.jpg" alt="" />
-              </div>
-              <div class="project-content my-1 px-1">
-                <h4 class="my-2">Civil Construction</h4>
+                <h4 class="my-2">-Ferguson-Colorado Spring</h4>
                 <button
                   class="estimat-btn project-btn"
-                  data-file="Gonzalez Residence 51 Finca Loop GC.pdf"
+                  data-file="-Ferguson-Colorado Spring.zip"
                 >
                   Download Sample
                 </button>
               </div>
             </div>
-            <div class="project-card">
+            <div class="project-card filterDiv residential">
               <div class="project-img">
-                <img src="./assets/images/projects/project4.jpg" alt="" />
+                <img src="./assets/images/projects-images/home-3.jpg" alt="" />
               </div>
               <div class="project-content my-1 px-1">
-                <h4 class="my-2">Bridge Construction</h4>
+                <h4 class="my-2">373 Kendal Place</h4>
                 <button
                   class="estimat-btn project-btn"
-                  data-file="Mount Gaywas GC.pdf"
+                  data-file="373 Kendal Place.zip"
                 >
                   Download Sample
                 </button>
               </div>
             </div>
-            <div class="project-card">
+            <div class="project-card residential filterDiv">
               <div class="project-img">
-                <img src="./assets/images/projects/project5.jpg" alt="" />
+                <img src="./assets/images/projects-images/home-3.jpg" alt="" />
               </div>
               <div class="project-content my-1 px-1">
-                <h4 class="my-2">Kitchen construction</h4>
+                <h4 class="my-2">630 Companion Way Residence (GC)</h4>
                 <button
                   class="estimat-btn project-btn"
-                  data-file="Threshold Development (Mark ups).pdf"
+                  data-file="630 Companion Way Residence (GC).zip"
+                >
+                  Download Sample
+                </button>
+              </div>
+            </div>
+            <div class="project-card filterDiv general">
+              <div class="project-img">
+                <img src="./assets/images/projects-images/civil-2.png" alt="" />
+              </div>
+              <div class="project-content my-1 px-1">
+                <h4 class="my-2">818 Orange St (GC)</h4>
+                <button
+                  class="estimat-btn project-btn"
+                  data-file="818 Orange St (GC).zip"
+                >
+                  Download Sample
+                </button>
+              </div>
+            </div>
+            <div class="project-card general filterDiv">
+              <div class="project-img">
+                <img src="./assets/images/projects-images/home-3.jpg" alt="" />
+              </div>
+              <div class="project-content my-1 px-1">
+                <h4 class="my-2">818 Park Ave Woodburry (Reno)</h4>
+                <button
+                  class="estimat-btn project-btn"
+                  data-file="818 Park Ave Woodburry (Reno).zip"
+                >
+                  Download Sample
+                </button>
+              </div>
+            </div>
+            <div class="project-card kitchen filterDiv">
+              <div class="project-img">
+                <img src="./assets/images/projects-images/home-3.jpg" alt="" />
+              </div>
+              <div class="project-content my-1 px-1">
+                <h4 class="my-2">Amigos Supermercado GC</h4>
+                <button
+                  class="estimat-btn project-btn"
+                  data-file="Amigos Supermercado GC.zip"
+                >
+                  Download Sample
+                </button>
+              </div>
+            </div>
+            <div class="project-card kitchen filterDiv">
+              <div class="project-img">
+                <img
+                  src="./assets/images/projects-images/kitchen-3.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="project-content my-1 px-1">
+                <h4 class="my-2">7416 Alverstone Ave (Baths-Kitchen)</h4>
+                <button
+                  class="estimat-btn project-btn"
+                  data-file="7416 Alverstone Ave (Baths-Kitchen).zip"
+                >
+                  Download Sample
+                </button>
+              </div>
+            </div>
+            <div class="project-card civil filterDiv">
+              <div class="project-img">
+                <img src="./assets/images/projects-images/civil-2.png" alt="" />
+              </div>
+              <div class="project-content my-1 px-1">
+                <h4 class="my-2">Bermuda Key Home (Carpenter)</h4>
+                <button
+                  class="estimat-btn project-btn"
+                  data-file="Bermuda Key Home (Carpenter).zip"
                 >
                   Download Sample
                 </button>
