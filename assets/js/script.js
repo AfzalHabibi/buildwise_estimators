@@ -425,19 +425,28 @@ document.addEventListener("DOMContentLoaded", function () {
           // Select all the <h1> elements to animate
           const counters = entry.target.querySelectorAll("h1.fcolor-lorange");
           counters.forEach((counter) => {
-            const endValue = parseInt(counter.textContent.trim().split(" ")[0]); // Extract the number
+            const endValue = parseInt(
+              counter.textContent.trim().split(" ")[0],
+              10
+            ); // Extract the number
             animateCounter(counter, 0, endValue, 2000); // Start animation
           });
           observer.unobserve(entry.target); // Stop observing after animation is triggered
         }
       });
     },
-    { threshold: 0.5 }
-  ); // Trigger when 50% of the element is visible
+    { threshold: 0.5 } // Trigger when 50% of the element is visible
+  );
 
   // Start observing the experience container
-  const experienceContainer = document.querySelector(".experience-container");
-  observer.observe(experienceContainer);
+  document.addEventListener("DOMContentLoaded", () => {
+    const experienceContainer = document.querySelector(".experience-container");
+    if (experienceContainer) {
+      observer.observe(experienceContainer);
+    } else {
+      console.error("No element found with the class 'experience-container'.");
+    }
+  });
 
   // pdf dowload
   const buttons = document.querySelectorAll(".project-btn");
