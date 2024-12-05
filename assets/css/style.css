@@ -1612,7 +1612,7 @@ input {
     width: 100%;
   }
   .alert-box .alert {
-    padding: 10px 0 !important;
+    padding: 10px !important;
   }
   .map-section iframe {
     min-height: 40vh;
