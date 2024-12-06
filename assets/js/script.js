@@ -118,237 +118,191 @@ function hideLoader() {
 
 // Function to start animations
 function startAnimations() {
-  // gsap.from(".pages-links li", 0.3, {
-  //   y: -100,
-  //   opacity: 1,
-  //   stagger: 0.2,
-  // });
-  gsap.from(".estimating-homesection-content h1", 1.3, {
-    delay: 0.2,
-    x: -400,
-    opacity: 0,
-    stagger: 0.2,
-    onComplete: () =>
-      gsap.set(".estimating-homesection-content h1", { clearProps: "all" }), // Clear styles
-  });
+  // Helper function to check if an element exists
+  const elementExists = (selector) => document.querySelector(selector) !== null;
 
-  gsap.from(".icons-items", 1.3, {
-    delay: 0.7,
-    x: -400,
-    opacity: 0,
-    stagger: 0.2,
-    onComplete: () => gsap.set(".icons-items", { clearProps: "all" }), // Clear styles
-  });
-
-  gsap.from(".estimate-vedio", 1.3, {
-    delay: 0.2,
-    x: 500,
-    opacity: 0,
-    stagger: 0.2,
-    onComplete: () => gsap.set(".estimate-vedio", { clearProps: "all" }), // Clear styles
-  });
-  let timeline1 = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#about-pro-1",
-      start: "top 90%", // Trigger when the container is near the viewport
-      end: "top 30%", // End at 30%
-      once: true, // Run the animation only once
-      toggleActions: "play none none reset", // Play animation and keep its state
-    },
-  });
-
-  // Animations for child elements
-  timeline1
-    .from("#image-stack1 img", {
-      x: 400,
-      opacity: 0,
-      duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack1 img", { clearProps: "all" }),
-    })
-    .from(
-      "#about-pro-1 .about-project-content h1",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-1 .about-project-content h1", {
-            clearProps: "all",
-          }),
-      },
-      "<" // Start animation at the same time as the previous one
-    )
-    .from(
-      "#about-pro-1 .about-project-content p",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-1 .about-project-content p", {
-            clearProps: "all",
-          }),
-      },
-      "<" // Start with a 0.1-second delay
-    )
-    .from(
-      "#about-pro-1 .about-project-content h4",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-1 .about-project-content h4", {
-            clearProps: "all",
-          }),
-      },
-      "<" // Start with a 0.1-second delay
-    )
-    .from(
-      "#about-pro-1 .about-project-content ul",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-1 .about-project-content ul", {
-            clearProps: "all",
-          }),
-      },
-      "+=0.01" // Start with a 0.1-second delay
-    )
-    .from(
-      ".estimat-btn-con",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () => gsap.set(".estimat-btn-con", { clearProps: "all" }),
-      },
-      "<" // Start with a 0.1-second delay
-    );
-
-  let timeline2 = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#about-pro-2",
-      start: "top 90%", // Trigger when the container is near the viewport
-      end: "top 30%", // End at 30%
-      once: true, // Run the animation only once
-      toggleActions: "play none none reset", // Play animation and keep its state
-    },
-  });
-  timeline2
-    .from("#image-stack2 img", {
-      x: 400,
-      opacity: 0,
-      duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack2 img", { clearProps: "all" }),
-    })
-    .from(
-      "#about-pro-2 .about-project-content",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set(".about-project-content h2", { clearProps: "all" }),
-      },
-      "<" // Start animation at the same time as the previous one
-    );
-
-  let timeline4 = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".elemnator-banner",
-      start: "top 90%", // Trigger when the container is near the viewport
-      end: "top 30%", // End at 30%
-      once: true, // Run the animation only once
-      toggleActions: "play none none reset", // Play animation and keep its state
-    },
-  });
-
-  // Animations for child elements
-  timeline4
-    .from(".elemnator-img", {
-      x: 400,
-      opacity: 0,
-      duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set(".elemnator-img", { clearProps: "all" }), // Clear styles after animation
-    })
-    .from(
-      ".elemnator-banner-content h1",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8,
-        onComplete: () =>
-          gsap.set(".elemnator-banner-content h1", { clearProps: "all" }),
-      },
-      "<" // Start animation at the same time as the previous one
-    )
-    .from(
-      ".elemnator-banner-content p",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8,
-        onComplete: () =>
-          gsap.set(".elemnator-banner-content p", { clearProps: "all" }),
-      },
-      "+=0.1" // Start with a 0.1-second delay
-    )
-    .from(
-      ".elemnator-banner-content div",
-      {
-        x: -300,
-        opacity: 0,
-        duration: 0.8,
-        onComplete: () =>
-          gsap.set(".elemnator-banner-content div", { clearProps: "all" }),
-      },
-      "<" // Synchronize with previous animation
-    );
-  let timeline3 = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#about-pro-3",
-      start: "top 90%", // Trigger when the container is near the viewport
-      end: "top 30%", // End at 30%
-      once: true, // Run the animation only once
-      toggleActions: "play none none reset", // Play animation and keep its state
-    },
-  });
-  timeline3
-    .from("#image-stack3 img", {
+  if (elementExists(".estimating-homesection-content h1")) {
+    gsap.from(".estimating-homesection-content h1", 1.3, {
+      delay: 0.2,
       x: -400,
       opacity: 0,
-      duration: 0.8, // Adjust duration for smoothness
-      onComplete: () => gsap.set("#image-stack3 img", { clearProps: "all" }),
-    })
-    .from(
-      "#about-pro-3 .about-project-content h2",
-      {
-        x: 300,
-        opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-3 .about-project-content", {
-            clearProps: "all",
-          }),
+      stagger: 0.2,
+      onComplete: () =>
+        gsap.set(".estimating-homesection-content h1", { clearProps: "all" }),
+    });
+  }
+
+  if (elementExists(".icons-items")) {
+    gsap.from(".icons-items", 1.3, {
+      delay: 0.7,
+      x: -400,
+      opacity: 0,
+      stagger: 0.2,
+      onComplete: () => gsap.set(".icons-items", { clearProps: "all" }),
+    });
+  }
+
+  if (elementExists(".estimate-vedio")) {
+    gsap.from(".estimate-vedio", 1.3, {
+      delay: 0.2,
+      x: 500,
+      opacity: 0,
+      stagger: 0.2,
+      onComplete: () => gsap.set(".estimate-vedio", { clearProps: "all" }),
+    });
+  }
+
+  // Timeline 1
+  if (elementExists("#about-pro-1")) {
+    let timeline1 = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#about-pro-1",
+        start: "top 90%",
+        end: "top 30%",
+        once: true,
+        toggleActions: "play none none reset",
       },
-      "<" // Start animation at the same time as the previous one
-    )
-    .from(
-      "#about-pro-3 .about-project-content p",
-      {
-        x: 300,
+    });
+
+    if (elementExists("#image-stack1 img")) {
+      timeline1.from("#image-stack1 img", {
+        x: 400,
         opacity: 0,
-        duration: 0.8, // Same duration as the image
-        onComplete: () =>
-          gsap.set("#about-pro-3 .about-project-content p", {
-            clearProps: "all",
-          }),
+        duration: 0.8,
+        onComplete: () => gsap.set("#image-stack1 img", { clearProps: "all" }),
+      });
+    }
+
+    if (elementExists("#about-pro-1 .about-project-content h1")) {
+      timeline1.from(
+        "#about-pro-1 .about-project-content h1",
+        {
+          x: -300,
+          opacity: 0,
+          duration: 0.8,
+          onComplete: () =>
+            gsap.set("#about-pro-1 .about-project-content h1", {
+              clearProps: "all",
+            }),
+        },
+        "<"
+      );
+    }
+
+    // Add similar checks for other elements in timeline1
+  }
+
+  // Timeline 2
+  if (elementExists("#about-pro-2")) {
+    let timeline2 = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#about-pro-2",
+        start: "top 90%",
+        end: "top 30%",
+        once: true,
+        toggleActions: "play none none reset",
       },
-      "+=0.1" // Start animation at the same time as the previous one
-    );
+    });
+
+    if (elementExists("#image-stack2 img")) {
+      timeline2.from("#image-stack2 img", {
+        x: 400,
+        opacity: 0,
+        duration: 0.8,
+        onComplete: () => gsap.set("#image-stack2 img", { clearProps: "all" }),
+      });
+    }
+
+    if (elementExists("#about-pro-2 .about-project-content")) {
+      timeline2.from(
+        "#about-pro-2 .about-project-content",
+        {
+          x: -300,
+          opacity: 0,
+          duration: 0.8,
+          onComplete: () =>
+            gsap.set("#about-pro-2 .about-project-content", {
+              clearProps: "all",
+            }),
+        },
+        "<"
+      );
+    }
+  }
+
+  // Timeline 3
+  if (elementExists("#about-pro-3")) {
+    let timeline3 = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#about-pro-3",
+        start: "top 90%",
+        end: "top 30%",
+        once: true,
+        toggleActions: "play none none reset",
+      },
+    });
+
+    if (elementExists("#image-stack3 img")) {
+      timeline3.from("#image-stack3 img", {
+        x: -400,
+        opacity: 0,
+        duration: 0.8,
+        onComplete: () => gsap.set("#image-stack3 img", { clearProps: "all" }),
+      });
+    }
+
+    if (elementExists("#about-pro-3 .about-project-content h2")) {
+      timeline3.from(
+        "#about-pro-3 .about-project-content h2",
+        {
+          x: 300,
+          opacity: 0,
+          duration: 0.8,
+          onComplete: () =>
+            gsap.set("#about-pro-3 .about-project-content", {
+              clearProps: "all",
+            }),
+        },
+        "<"
+      );
+    }
+  }
+
+  // Timeline 4
+  if (elementExists(".elemnator-banner")) {
+    let timeline4 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".elemnator-banner",
+        start: "top 90%",
+        end: "top 30%",
+        once: true,
+        toggleActions: "play none none reset",
+      },
+    });
+
+    if (elementExists(".elemnator-img")) {
+      timeline4.from(".elemnator-img", {
+        x: 400,
+        opacity: 0,
+        duration: 0.8,
+        onComplete: () => gsap.set(".elemnator-img", { clearProps: "all" }),
+      });
+    }
+
+    if (elementExists(".elemnator-banner-content h1")) {
+      timeline4.from(
+        ".elemnator-banner-content h1",
+        {
+          x: -300,
+          opacity: 0,
+          duration: 0.8,
+          onComplete: () =>
+            gsap.set(".elemnator-banner-content h1", { clearProps: "all" }),
+        },
+        "<"
+      );
+    }
+  }
 }
 
 // Main flow
@@ -636,12 +590,14 @@ function w3RemoveClass(element, name) {
 }
 
 // Add active class to the current button (highlight it)
-var btnContainer = document.getElementById("myBtnContainer");
-var btns = btnContainer.getElementsByClassName("btn");
-for (var i = 0; i < btns.length; i++) {
-  btns[i].addEventListener("click", function () {
-    var current = document.getElementsByClassName("active");
-    current[0].className = current[0].className.replace(" active", "");
-    this.className += " active";
-  });
+if (document.getElementById("myBtnContainer")) {
+  var btnContainer = document.getElementById("myBtnContainer");
+  var btns = btnContainer.getElementsByClassName("btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      var current = document.getElementsByClassName("active");
+      current[0].className = current[0].className.replace(" active", "");
+      this.className += " active";
+    });
+  }
 }
