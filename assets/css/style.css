@@ -1416,6 +1416,9 @@ h5,
   align-items: center;
   font-size: 1.2rem;
 }
+.info {
+  width: calc(100% - 55px) !important;
+}
 .our-offices {
   display: flex;
   height: 100%;
