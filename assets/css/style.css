@@ -1504,7 +1504,7 @@ input {
   position: fixed;
   width: 55px;
   height: 55px;
-  bottom: 90px;
+  bottom: 100px;
   right: 28px;
   background-color: #25d366;
   color: #fff;
@@ -1602,6 +1602,9 @@ input {
   }
 }
 @media (max-width: 800px) {
+  .whats-app-link {
+    bottom: 90px;
+  }
   .project-img img {
     max-height: 200px;
   }
