@@ -1566,7 +1566,6 @@ input {
   padding: 1.5rem 0;
 }
 .map-section iframe {
-  border-radius: 10px;
   border: 0;
   width: 100%;
   min-height: 90vh;
