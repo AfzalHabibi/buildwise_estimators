@@ -104,18 +104,6 @@ document.querySelectorAll(".commitment-card").forEach((card) => {
   }
 });
 
-// Function to handle showing and hiding the loader
-function showLoader() {
-  document.getElementById("loader").classList.remove("hidden");
-}
-
-function hideLoader() {
-  return new Promise((resolve) => {
-    document.getElementById("loader").classList.add("hidden");
-    setTimeout(resolve, 200); // Add a small delay to ensure smooth transition
-  });
-}
-
 // Function to start animations
 function startAnimations() {
   // Helper function to check if an element exists
@@ -305,19 +293,6 @@ function startAnimations() {
   }
 }
 
-// Main flow
-document.addEventListener("DOMContentLoaded", async () => {
-  // Show loader
-  showLoader();
-
-  // Wait for loader to hide
-  await new Promise((resolve) => setTimeout(resolve, 2500));
-  await hideLoader();
-
-  // Start animations
-  startAnimations();
-});
-
 // Fade-in effect for all cards using ScrollTrigger
 gsap.utils
   .toArray(".service-section-card, .about-card, .commitment-card")
@@ -357,6 +332,8 @@ document.addEventListener("pointerdown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Start animations
+  startAnimations();
   // Function to animate numbers
   function animateCounter(element, start, end, duration) {
     let current = start;
@@ -601,3 +578,17 @@ if (document.getElementById("myBtnContainer")) {
     });
   }
 }
+
+window.addEventListener("load", function () {
+  /*-----------------
+          preloader
+      ------------------*/
+  var preloader = document.getElementById("preloader");
+  if (preloader) {
+    preloader.style.transition = "opacity 1s";
+    preloader.style.opacity = 0;
+    setTimeout(function () {
+      preloader.style.display = "none";
+    }, 3000);
+  }
+});

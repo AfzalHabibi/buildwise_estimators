@@ -45,117 +45,6 @@ html {
   opacity: 0;
   visibility: hidden;
 }
-
-.loader-container {
-  display: grid;
-  place-items: center;
-  background: var(--color1) url(../images/home-img/loader-bg.jpg);
-  background-blend-mode: multiply;
-  background-size: cover;
-  background-position: center;
-  transition: background-color var(--trans-dur), color var(--trans-dur);
-  color: var(--fg);
-  font: 1em/1.5 "Varela Round", Helvetica, sans-serif;
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10000;
-}
-.pl {
-  display: block;
-  width: 6.25em;
-  height: 6.25em;
-}
-.pl__ring,
-.pl__ball {
-  animation: ring 2s ease-out infinite;
-}
-.pl__ball {
-  animation-name: ball;
-}
-
-/* Dark theme  */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: hsl(var(--hue), 10%, 10%);
-    --fg: hsl(var(--hue), 10%, 90%);
-  }
-}
-
-/* Animation */
-@keyframes ring {
-  from {
-    stroke-dasharray: 0 257 0 0 1 0 0 258;
-  }
-  25% {
-    stroke-dasharray: 0 0 0 0 257 0 258 0;
-  }
-  50%,
-  to {
-    stroke-dasharray: 0 0 0 0 0 515 0 0;
-  }
-}
-@keyframes ball {
-  from,
-  50% {
-    animation-timing-function: ease-in;
-    stroke-dashoffset: 1;
-  }
-  64% {
-    animation-timing-function: ease-in;
-    stroke-dashoffset: -109;
-  }
-  78% {
-    animation-timing-function: ease-in;
-    stroke-dashoffset: -145;
-  }
-  92% {
-    animation-timing-function: ease-in;
-    stroke-dashoffset: -157;
-  }
-  57%,
-  71%,
-  85%,
-  99%,
-  to {
-    animation-timing-function: ease-out;
-    stroke-dashoffset: -163;
-  }
-}
-@keyframes moveSphere {
-  from,
-  to {
-    filter: brightness(100%) blur(0);
-    -webkit-filter: brightness(100%) blur(0);
-    transform: translateZ(10em);
-  }
-  25%,
-  75% {
-    filter: brightness(100%) blur(0);
-    -webkit-filter: brightness(100%) blur(0);
-    transform: translateZ(12em);
-  }
-  50% {
-    filter: brightness(80%) blur(4px);
-    -webkit-filter: brightness(80%) blur(4px);
-    transform: translateZ(-10em);
-  }
-}
-@keyframes moveSphereShadow {
-  from,
-  to {
-    transform: translateY(4em) translateZ(10em) rotateX(90deg);
-  }
-  25%,
-  75% {
-    transform: translateY(4em) translateZ(12em) rotateX(90deg);
-  }
-  50% {
-    transform: translateY(4em) translateZ(-10em) rotateX(90deg);
-  }
-}
 li {
   list-style: none;
 }
@@ -270,6 +159,128 @@ h5 {
   margin: auto;
 }
 /* general classes end */
+
+/* -------------------------
+    ## Preloader Css
+--------------------------- */
+.pre-wrap {
+  position: fixed;
+  content: "";
+  -webkit-transform: translate(-100%, -240%);
+  -ms-transform: translate(-100%, -240%);
+  transform: translate(-100%, -240%);
+  font-size: 62px;
+}
+
+.preloader-inner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999999;
+  background-color: #071c1f;
+  width: 100%;
+  height: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+.preloader-inner .cancel-preloader {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+}
+.preloader-inner .cancel-preloader a {
+  background-color: #fff;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--orange2);
+  width: 200px;
+  height: 50px;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 30px;
+  display: block;
+  -webkit-transition: all 0.3s ease 0s;
+  -o-transition: all 0.3s ease 0s;
+  transition: all 0.3s ease 0s;
+}
+.preloader-inner .cancel-preloader a:hover {
+  background-color: var(--orange2);
+  color: #fff;
+}
+
+.spinner {
+  margin: 120px auto;
+  width: 60px;
+  height: 60px;
+  position: relative;
+  text-align: center;
+  -webkit-animation: sk-rotate 2s infinite linear;
+  animation: sk-rotate 2s infinite linear;
+}
+
+.dot1,
+.dot2 {
+  width: 60%;
+  height: 60%;
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  background-color: var(--orange2);
+  border-radius: 100%;
+  -webkit-animation: sk-bounce 2s infinite ease-in-out;
+  animation: sk-bounce 2s infinite ease-in-out;
+}
+
+.dot2 {
+  top: auto;
+  bottom: 0;
+  -webkit-animation-delay: -1s;
+  animation-delay: -1s;
+}
+
+@-webkit-keyframes sk-rotate {
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@keyframes sk-rotate {
+  100% {
+    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes sk-bounce {
+  0%,
+  100% {
+    -webkit-transform: scale(0);
+  }
+  50% {
+    -webkit-transform: scale(1);
+  }
+}
+
+@keyframes sk-bounce {
+  0%,
+  100% {
+    transform: scale(0);
+    -webkit-transform: scale(0);
+  }
+  50% {
+    transform: scale(1);
+    -webkit-transform: scale(1);
+  }
+}
+
+/*----------------------------------------
 /* sroll up  */
 #scrollbuttonid {
   display: none;
